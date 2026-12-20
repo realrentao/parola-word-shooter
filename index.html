@@ -3932,6 +3932,13 @@ function ensureAudio() {
     }
   } catch (e) { /* 音频不可用时不影响游戏 */ }
 }
+/* 每次用户手势 / 回到前台都可调用：激活音频，并在 iOS 被中断（interrupted）后恢复；不改变配乐模式 */
+function primeAudioOnGesture() {
+  try {
+    declarePlaybackAudioSession();
+    if (typeof AudioEngine !== 'undefined') AudioEngine.ensure();
+  } catch (e) { /* ignore */ }
+}
 
 /* 控制台下拉统一入口 */
 function updateSimState() {
@@ -3992,11 +3999,28 @@ function loginWithWechat() {
  * 无外部音频文件；首次用户手势后启动，循环调度采用 lookahead。
  * ============================================================ */
 
+/* ============================================================
+ * iOS 音频会话：声明为「媒体播放」
+ * - Safari 16.4+：navigator.audioSession.type = 'playback'，
+ *   这样打开手机静音键时 Web Audio 也能出声
+ * - 更早 iOS / 微信 WKWebView 没有该 API：见 AudioEngine.armIosPlayback()
+ *   （首次手势内播放一条静音循环 <audio>，向系统申请同样的播放会话）
+ * ============================================================ */
+function declarePlaybackAudioSession() {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.audioSession && navigator.audioSession.type !== 'playback') {
+      navigator.audioSession.type = 'playback';
+    }
+  } catch (e) { /* 非 Safari 或旧版本：忽略 */ }
+}
+declarePlaybackAudioSession();
+
 const AudioEngine = (() => {
   let ctx = null, master = null, comp = null, musicBus = null, sfxBus = null, noiseBuf = null;
   let timer = null, nextTime = 0, step = 0, mode = 'lobby', paused = false, started = false, intensity = false;
   let duckUntil = 0, duckTimer = null;
   let lastSfx = '';
+  let silentEl = null;
   const enabled = { music: true, sfx: true };
   let onChange = null;
   const LOOKAHEAD = 0.14;
@@ -4037,14 +4061,20 @@ const AudioEngine = (() => {
   const notify = () => { if (typeof onChange === 'function') { try { onChange(getState()); } catch (e) { /* ignore */ } } };
 
   function getState() {
+    let session = '';
+    try { session = (navigator.audioSession && navigator.audioSession.type) || ''; } catch (e) { /* ignore */ }
     return {
       started,
       running: !!ctx && ctx.state === 'running',
       paused,
       mode,
       hasCtx: !!ctx,
+      ctxState: ctx ? ctx.state : 'none',
       lastSfx,
-      ducking: !!duckUntil && performance.now() < duckUntil
+      ducking: !!duckUntil && performance.now() < duckUntil,
+      session,
+      silent: !!silentEl,
+      silentPlaying: !!silentEl && !silentEl.paused
     };
   }
 
@@ -4072,7 +4102,14 @@ const AudioEngine = (() => {
       comp.connect(master);
       master.connect(ctx.destination);
       noiseBuf = makeNoiseBuffer();
-      ctx.onstatechange = () => { applyBusGains(true); notify(); };
+      ctx.onstatechange = () => {
+        /* iOS 切后台 / 来电后可能变成 interrupted，回到 running 时恢复调度与增益 */
+        if (ctx && ctx.state === 'running') {
+          applyBusGains(true);
+          if (enabled.music) startScheduler();
+        }
+        notify();
+      };
     } catch (e) { ctx = null; }
   }
   function makeNoiseBuffer() {
@@ -4088,6 +4125,74 @@ const AudioEngine = (() => {
     if (mode === 'result') return 0.32;
     return 0.48;
   }
+  /* ---------- iOS 静音键 / 中断恢复 ---------- */
+  function isTouchIos() {
+    try {
+      const ua = navigator.userAgent || '';
+      const iosUa = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      return iosUa && navigator.maxTouchPoints > 0;
+    } catch (e) { return false; }
+  }
+  function silentWavUri() {
+    /* 7 个采样点的 8bit 单声道静音 WAV（把真实采样率写进 header） */
+    try {
+      const sr = (ctx && ctx.sampleRate) || 48000;
+      const buf = new ArrayBuffer(10);
+      const dv = new DataView(buf);
+      dv.setUint32(0, sr, true);
+      dv.setUint32(4, sr, true);
+      dv.setUint16(8, 1, true);
+      const tail = btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).slice(0, 13);
+      return 'data:audio/wav;base64,UklGRisAAABXQVZFZm10IBAAAAABAAEA' + tail + 'AgAZGF0YQcAAACAgICAgICAAAA=';
+    } catch (e) { return ''; }
+  }
+  /* 旧版 iOS / 微信 WKWebView 没有 navigator.audioSession 时：
+   * 在用户手势内播放一条循环静音 <audio>，让系统给本页「媒体播放」会话，
+   * Web Audio 才会在静音键打开时也出声（unmute-ios-audio 同款做法）。 */
+  function armIosPlayback() {
+    if (!isTouchIos()) return;
+    if (silentEl) {
+      if (silentEl.paused) {
+        try {
+          const p0 = silentEl.play();
+          if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
+        } catch (e) { /* ignore */ }
+      }
+      return;
+    }
+    try {
+      const a = document.createElement('audio');
+      a.setAttribute('x-webkit-airplay', 'deny'); /* 不进 iOS 控制中心媒体卡 */
+      a.setAttribute('playsinline', '');
+      a.preload = 'auto';
+      a.loop = true;
+      const uri = silentWavUri();
+      if (!uri) return;
+      a.src = uri;
+      a.load();
+      silentEl = a;
+      const p = a.play();
+      if (p && typeof p.then === 'function') {
+        p.catch(() => {
+          if (silentEl === a) silentEl = null;
+          try { a.removeAttribute('src'); a.load(); } catch (e) { /* ignore */ }
+        });
+      }
+    } catch (e) { /* ignore */ }
+  }
+  /* AudioContext 不在 running（suspended / iOS 的 interrupted）时尝试恢复；在用户手势内调用最可靠 */
+  function resumeCtx() {
+    if (!ctx) return;
+    declarePlaybackAudioSession();
+    if (ctx.state === 'running') return;
+    try {
+      const p = ctx.resume();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { applyBusGains(true); notify(); }).catch(() => {});
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   function applyBusGains(immediate = false) {
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -4292,18 +4397,16 @@ const AudioEngine = (() => {
   /* ---------- 对外控制 ---------- */
   function init(cb) { onChange = cb || null; }
   function ensure() {
-    initCtx();
+    declarePlaybackAudioSession();
+    armIosPlayback();
+    if (!ctx) initCtx();
     if (!ctx) return;
+    const first = !started;
     started = true;
-    if (ctx.state === 'suspended') {
-      try {
-        const p = ctx.resume();
-        if (p && p.then) p.then(() => { applyBusGains(true); notify(); }).catch(() => {});
-      } catch (e) { /* ignore */ }
-    }
-    applyBusGains(true);
+    if (first) applyBusGains(true);
+    resumeCtx();
     if (enabled.music) startScheduler();
-    notify();
+    if (first) notify();
   }
   function setEnabled(kind, val) {
     if (kind !== 'music' && kind !== 'sfx') return;
@@ -4320,6 +4423,11 @@ const AudioEngine = (() => {
   }
   function setPaused(p) {
     paused = !!p;
+    if (!paused && started) {
+      /* 继续游戏/取消暂停时，若被 iOS 中断过则顺手恢复 */
+      resumeCtx();
+      if (enabled.music) startScheduler();
+    }
     applyBusGains();
     notify();
   }
@@ -4327,7 +4435,7 @@ const AudioEngine = (() => {
 
   function sfxReady() {
     if (!ctx || !enabled.sfx || ctx.state !== 'running') {
-      if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
+      if (ctx && ctx.state !== 'running') resumeCtx();
       return false;
     }
     return true;
@@ -4411,7 +4519,8 @@ const AudioEngine = (() => {
 
   return {
     init, ensure, setEnabled, setMode, setPaused, setIntensity, getState, duck,
-    playClick, sfxShoot, sfxCorrect, sfxWrong, sfxTick, sfxWin, sfxLose
+    playClick, sfxShoot, sfxCorrect, sfxWrong, sfxTick, sfxWin, sfxLose,
+    _ctx: () => ctx
   };
 })();
 
@@ -4460,6 +4569,7 @@ const Pronouncer = (() => {
   /* 需在用户点击手势的同步调用栈内调用，避免移动端自动播放拦截 */
   function speak(text, uri) {
     state.text = text;
+    declarePlaybackAudioSession(); /* 朗读同样声明为媒体播放会话（iOS 静音键下也出声） */
     if (uri) {
       try {
         const a = audioEl();
@@ -6628,15 +6738,18 @@ function bindEvents() {
   });
 }
 
-/* ---------------- 首次手势启动音频 ---------------- */
+/* ---------------- 手势激活 / 恢复音频（iOS 必须在用户手势内启动，且切后台后被中断要再次恢复） ---------------- */
 function bindFirstGestureAudio() {
-  const prime = () => {
-    document.removeEventListener('pointerdown', prime, true);
-    document.removeEventListener('keydown', prime, true);
-    ensureAudio();
+  const events = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
+  events.forEach((ev) => document.addEventListener(ev, primeAudioOnGesture, { capture: true, passive: true }));
+  /* 回到前台 / 微信 JSBridge 就绪时恢复被中断的音频；首次手势前不提前创建 AudioContext */
+  const resumeIfActive = () => {
+    try { if (AudioEngine.getState().started) primeAudioOnGesture(); } catch (e) { /* ignore */ }
   };
-  document.addEventListener('pointerdown', prime, true);
-  document.addEventListener('keydown', prime, true);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeIfActive(); });
+  window.addEventListener('pageshow', resumeIfActive);
+  window.addEventListener('focus', resumeIfActive);
+  document.addEventListener('WeixinJSBridgeReady', resumeIfActive);
 }
 
 /* ---------------- 初始化 ---------------- */
@@ -6666,6 +6779,7 @@ function boot() {
     openModal, closeModal, applySkin, setRole, setDirection, toggleSetting, renderAllDataPages, addLog,
     getLevel, isLevelUnlocked, prevLevelOf, conjForm, buildConjQuestions,
     renderPhrases, togglePhraseScene, speakPhrase, markPhraseHeard, speakWord,
+    primeAudioOnGesture, declarePlaybackAudioSession,
   };
 }
 
