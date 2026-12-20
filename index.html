@@ -3700,6 +3700,8 @@ function showPage(pageId, anim = null, opts = {}) {
   const el = document.getElementById('page-' + pageId);
   if (!el) return;
   currentPage = pageId;
+  /* GitHub 优化版：进入短语页才按需加载短语语音包 */
+  if (pageId === 'phrases' && typeof window.warmAudioPack === 'function') window.warmAudioPack('phrases');
   $$('.page').forEach((p) => p.classList.remove('active', 'slide-in', 'slide-back'));
   el.classList.add('active');
   if (anim === 'in' || anim === 'back') {
@@ -5923,7 +5925,8 @@ function gotoVocabCat(catKey) {
 function renderPhrases() {
   const root = $('#phrasesRoot');
   if (!root || typeof PHRASES === 'undefined') return;
-  if (typeof window.warmAudioPack === 'function') window.warmAudioPack('phrases');
+  /* 只在短语页真正可见时才加载短语语音包（启动时批量渲染不触发） */
+  if (currentPage === 'phrases' && typeof window.warmAudioPack === 'function') window.warmAudioPack('phrases');
   if (!ui.openScenes) ui.openScenes = { greeting: true };
   const heard = progress.phrasesHeard || [];
   const heardSet = new Set(heard);
