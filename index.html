@@ -4610,7 +4610,7 @@ const game = {
   active: false, phase: 'idle', paused: false, level: null,
   pool: [], questions: [], qIndex: 0,
   score: 0, combo: 0, bestCombo: 0, hearts: 3, correct: 0, wrong: 0, answered: 0,
-  remaining: 0, timeLimit: 0, lockTimer: 0, locked: false,
+  remaining: 0, timeLimit: 0, lockTimer: 0, locked: false, voiceSeq: 0,
   loopId: null, lastTime: 0, qShownAt: 0, lastTickSecond: 60,
   boosted: false, targets: [], events: [], result: null, shotsMissed: 0, lastVoice: null
 };
@@ -4801,6 +4801,7 @@ function initGame(lv) {
 function destroyGameRuntime(silent = true) {
   game.active = false;
   game.phase = 'idle';
+  game.voiceSeq = (game.voiceSeq || 0) + 1; /* 取消未就绪的语音补读 */
   game.paused = false;
   game.locked = true;
   game.lockTimer = 0;
@@ -5150,32 +5151,39 @@ function showFeedback(type, html) {
 /* 命中正确目标后朗读答案：普通词读「冠词 + 单词」，变位题读变位形式。
  * 优先播放内置意语女声 mp3（离线可用），缺音频时回退 TTS。
  * 必须在点击事件的同步调用栈内触发，移动端才允许播放。 */
-function speakGameWord(q) {
-  let text = '', uri = '', pending = false;
-  if (q.type === 'conj') {
+function speakGameWord(q, retried = false) {
+  let text = '', uri = '';
+  const isConj = q.type === 'conj';
+  if (isConj) {
     text = q.word.it;
     uri = (typeof CONJ_AUDIO !== 'undefined' && CONJ_AUDIO[text]) || '';
-    if (!uri && typeof window.whenAudioPack === 'function') {
-      /* 变位包还在下载：就绪后若仍是同一题、同一阶段，自动补读 */
-      pending = true;
-      window.whenAudioPack('conj', (ok) => {
-        if (ok && game.active && game.phase === 'playing' && !game.paused && game.questions[game.qIndex] === q) speakGameWord(q);
-      });
-    }
   } else {
     text = fullIt(q.word);
     uri = (typeof WORD_AUDIO !== 'undefined' && WORD_AUDIO[q.word.id]) || '';
-    if (!uri && typeof window.whenAudioReadyForWord === 'function') {
-      pending = true;
-      window.whenAudioReadyForWord(q.word.id, () => {
-        if (game.active && game.phase === 'playing' && !game.paused && game.questions[game.qIndex] === q) speakGameWord(q);
-      });
-    }
   }
   if (!text) return;
+  if (!uri) {
+    /* GitHub 分片版：首次进关时本关语音包可能还在下载。
+     * 登记「就绪后补读」：不再要求还停在命中那一题（0.72s 就切题了，慢网常错过），
+     * 只要本局仍在进行、期间没有更新的语音请求，分片一到就朗读刚才命中的词。 */
+    const canWait = isConj ? typeof window.whenAudioPack === 'function' : typeof window.whenAudioReadyForWord === 'function';
+    if (canWait && !retried) {
+      const seq = (game.voiceSeq = (game.voiceSeq || 0) + 1);
+      game.lastVoice = { text, how: 'wait' };
+      try { AudioEngine.duck(1100); } catch (e) { /* ignore */ }
+      const retry = (ok) => {
+        if (ok === false) return;
+        if (!game.active || game.phase !== 'playing' || game.paused) return;
+        if ((game.voiceSeq || 0) !== seq) return;
+        speakGameWord(q, true);
+      };
+      if (isConj) window.whenAudioPack('conj', retry);
+      else window.whenAudioReadyForWord(q.word.id, retry);
+      return;
+    }
+  }
   let how = 'none';
-  if (!pending) { try { how = Pronouncer.speak(text, uri); } catch (e) { how = 'none'; } }
-  else { game.lastVoice = { text, how: 'wait' }; return; }
+  try { how = Pronouncer.speak(text, uri); } catch (e) { how = 'none'; }
   game.lastVoice = { text, how };
   try { AudioEngine.duck(how === 'audio' ? 1100 : 1400); } catch (e) { /* ignore */ }
 }
@@ -5257,6 +5265,7 @@ function shootTarget(t) {
       ? `正确答案是 <b>${esc(q.verb.id)} → ${esc(q.word.it)}</b> · ${esc(PRONOUNS[q.person].it)}（${esc(q.verb.zh)}）`
       : `正确答案是 <b>${esc(fullIt(q.word))}</b> · ${esc(q.word.zh)}`;
     showFeedback('wrong', 'Ops! ' + reveal);
+    game.voiceSeq = (game.voiceSeq || 0) + 1; /* 取消上一题未就绪的补读 */
     try { Pronouncer.stop(); } catch (e) { /* ignore */ }
     game.lastVoice = null;
     try { AudioEngine.duck(560); } catch (e) { /* ignore */ }
@@ -5271,6 +5280,7 @@ function shootTarget(t) {
 function pauseGame() {
   if (!game.active || game.phase !== 'playing' || game.paused) return;
   game.paused = true;
+  game.voiceSeq = (game.voiceSeq || 0) + 1; /* 暂停时取消未就绪的补读 */
   try { AudioEngine.setPaused(true); } catch (e) { /* ignore */ }
   try { Pronouncer.stop(); } catch (e) { /* ignore */ }
   updateAudioUI();
@@ -5376,6 +5386,7 @@ function finishGame(reason) {
   const fb = $('#feedback'); if (fb) fb.classList.remove('show');
   const ch = $('#crosshair'); if (ch) ch.classList.remove('show');
   const arenaEl = $('#arena'); if (arenaEl) arenaEl.classList.remove('cursor-none');
+  game.voiceSeq = (game.voiceSeq || 0) + 1; /* 结算时取消未就绪的补读 */
   try { Pronouncer.stop(); } catch (e) { /* ignore */ }
   try { AudioEngine.setIntensity(false); AudioEngine.setPaused(false); } catch (e) { /* ignore */ }
 
@@ -6840,7 +6851,8 @@ else boot();
 
   var BASE = 'assets/audio/';
   var SPECIAL = { phrases: 'phrases.js', conj: 'conj.js' };
-  var state = {};      /* pack -> 'loading' | 'done' | 'error' */
+  var state = {};      /* pack -> 'loading' | 'done' | 'error' | 'idle' */
+  var attempts = {};   /* pack -> 连续失败次数（网络抖动自动重试） */
   var waiting = {};    /* pack -> [fn(ok)] */
   var wordWait = {};   /* wordId -> [fn()] */
 
@@ -6876,16 +6888,26 @@ else boot();
     s.async = true;
     s.setAttribute('data-audio-pack', pack);
     s.onload = function () {
+      attempts[pack] = 0;
       state[pack] = 'done';
       flushPack(pack, true);
       if (pack.indexOf('w_') === 0) flushWords(pack.slice(2));
       try { window.dispatchEvent(new CustomEvent('parola:audiopack', { detail: { pack: pack, ok: true } })); } catch (e) { /* ignore */ }
     };
     s.onerror = function () {
-      state[pack] = 'error';
       try { s.remove(); } catch (e) { /* ignore */ }
+      var n = (attempts[pack] || 0) + 1;
+      attempts[pack] = n;
+      if (n <= 2) {
+        /* 网络抖动：自动退避重试（等待中的补读回调保留，成功后照常触发） */
+        state[pack] = 'idle';
+        setTimeout(function () { if (state[pack] !== 'done') load(pack); }, 700 * n);
+        return;
+      }
+      state[pack] = 'error';
+      attempts[pack] = 0;
       flushPack(pack, false);
-      /* 网络抖动时允许稍后重试 */
+      /* 彻底失败后 6 秒允许再次尝试 */
       setTimeout(function () { if (state[pack] === 'error') state[pack] = 'idle'; }, 6000);
     };
     (document.head || document.documentElement).appendChild(s);
@@ -6910,8 +6932,10 @@ else boot();
     if (typeof WORD_AUDIO !== 'undefined' && WORD_AUDIO[id]) { try { cb(); } catch (e) { /* ignore */ } return; }
     var w = (typeof WORD_MAP !== 'undefined' && WORD_MAP[id]) || null;
     if (!w) return;
+    var pack = 'w_' + w.cat;
+    if (state[pack] === 'done') return; /* 分片已到但确实没有该词音频：不再等待，避免死循环 */
     (wordWait[id] = wordWait[id] || []).push(cb);
-    load('w_' + w.cat);
+    load(pack);
   }
   /* 短语/变位包就绪后回调 */
   function whenPack(pack, cb) { load(pack, cb); }
