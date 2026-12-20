@@ -3716,9 +3716,9 @@ function showPage(pageId, anim = null, opts = {}) {
   const el = document.getElementById('page-' + pageId);
   if (!el) return;
   currentPage = pageId;
-  /* 单词卡片详情页：关闭背景乐；离开该页时自动恢复（尊重用户自己的配乐开关） */
+  /* 学习专注页（单词卡片详情 / 开口短语）：关闭背景乐；离开时自动恢复（尊重用户自己的配乐开关） */
   if (typeof AudioEngine !== 'undefined' && typeof AudioEngine.setMusicSuppressed === 'function') {
-    AudioEngine.setMusicSuppressed(pageId === 'word');
+    AudioEngine.setMusicSuppressed(pageId === 'word' || pageId === 'phrases');
   }
   /* GitHub 优化版：进入短语页才按需加载短语语音包 */
   if (pageId === 'phrases' && typeof window.warmAudioPack === 'function') window.warmAudioPack('phrases');
@@ -4027,7 +4027,7 @@ declarePlaybackAudioSession();
 const AudioEngine = (() => {
   let ctx = null, master = null, comp = null, musicBus = null, sfxBus = null, noiseBuf = null;
   let timer = null, nextTime = 0, step = 0, mode = 'lobby', paused = false, started = false, intensity = false;
-  let suppressed = false; /* 页面级临时静音背景乐（如单词卡片页），不动用户设置 */
+  let suppressed = false; /* 页面级临时静音背景乐（单词卡片 / 开口短语），不动用户设置 */
   let duckUntil = 0, duckTimer = null;
   let lastSfx = '';
   let silentEl = null;
