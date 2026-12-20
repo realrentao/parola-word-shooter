@@ -993,6 +993,22 @@ img, svg { display: block; }
 }
 .word-big-speak .ic { width: 22px; height: 22px; }
 .word-big-speak:active { transform: scale(.92); opacity: .9; }
+.word-pager { margin: 10px 14px 0; display: flex; gap: 9px; }
+.word-pager-btn {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 9px 13px 10px; border-radius: 16px; text-align: left; cursor: pointer;
+  background: var(--mp-card); border: 1px solid var(--mp-border); box-shadow: var(--mp-shadow);
+  transition: transform .12s ease, opacity .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.word-pager-btn.next { align-items: flex-end; text-align: right; }
+.word-pager-btn:not(:disabled):active { transform: scale(.97); border-color: rgba(232, 166, 58, .55); }
+.word-pager-btn:disabled { opacity: .36; cursor: default; box-shadow: none; }
+.word-pager-dir { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; letter-spacing: .3px; color: var(--mp-text-2); }
+.word-pager-dir .ic { width: 14px; height: 14px; }
+.word-pager-btn.prev .word-pager-dir .ic { transform: scaleX(-1); }
+.word-pager-word { max-width: 100%; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--mp-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.word-pager-word .art { margin-right: 3px; font-style: normal; font-weight: 600; font-size: 11px; color: var(--mp-text-3); }
 .word-ex-card, .word-stat-card { margin: 12px 14px 0; border-radius: var(--mp-radius); background: var(--mp-card); border: 1px solid var(--mp-border); box-shadow: var(--mp-shadow); }
 .word-ex-card { padding: 15px 16px; }
 .mini-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--mp-text-3); text-transform: uppercase; }
@@ -6073,6 +6089,11 @@ function renderWord(id) {
   const note = mastered
     ? '已掌握：同一词答对 2 次以上，且正确率不低于 60%。'
     : `当前状态：${status === 'wrong' ? '错词待复习' : status === 'learning' ? '练习中 · 再答对 ' + Math.max(1, 2 - st.correct) + ' 次可点亮掌握' : '尚未学习'}。同一词答对 2 次以上且正确率不低于 60%，即视为掌握。`;
+  const prevW = WORDS[w.index - 1] || null;
+  const nextW = WORDS[w.index + 1] || null;
+  const neighborHtml = (nw, dir) => nw
+    ? `${nw.art ? `<span class="art">${esc(nw.art)}</span>` : ''}${esc(nw.it)}`
+    : (dir === 'prev' ? '已是第一个词' : '已是最后一个词');
   root.innerHTML = `<div class="word-page">
     <div class="word-hero" style="--cat-color:${cat.color}">
       <div class="word-hero-top">
@@ -6082,6 +6103,16 @@ function renderWord(id) {
       <div class="word-big" data-action="speak" data-word="${w.id}" role="button" tabindex="0" aria-label="点读 ${esc(fullIt(w))} 的发音">${w.art ? `<span class="art">${esc(w.art)}</span>` : ''}<span class="it">${esc(w.it)}</span></div>
       <div class="word-meaning-row"><span class="word-zh">${esc(w.zh)}</span><span class="word-pos">${esc(w.pos)}</span></div>
       <button class="word-big-speak" type="button" data-action="speak" data-word="${w.id}" aria-label="听 ${esc(fullIt(w))} 的发音">${icon('volume')}</button>
+    </div>
+    <div class="word-pager" role="group" aria-label="切换上一个 / 下一个单词">
+      <button class="word-pager-btn prev" type="button" data-action="prev-word" data-word="${w.id}" aria-label="上一个单词${prevW ? '：' + esc(fullIt(prevW)) : ''}"${prevW ? '' : ' disabled'}>
+        <span class="word-pager-dir">${icon('chevron-right')}上一个</span>
+        <span class="word-pager-word">${neighborHtml(prevW, 'prev')}</span>
+      </button>
+      <button class="word-pager-btn next" type="button" data-action="next-word" data-word="${w.id}" aria-label="下一个单词${nextW ? '：' + esc(fullIt(nextW)) : ''}"${nextW ? '' : ' disabled'}>
+        <span class="word-pager-dir">下一个${icon('chevron-right')}</span>
+        <span class="word-pager-word">${neighborHtml(nextW, 'next')}</span>
+      </button>
     </div>
     <div class="word-ex-card">
       <div class="mini-label">ESEMPIO · 例句</div>
@@ -6481,6 +6512,16 @@ function handleAction(action, el, e) {
       speakWord(el.dataset.word, true);
       openWord(el.dataset.word);
       break;
+    case 'prev-word':
+    case 'next-word': {
+      const cur = WORD_MAP[el.dataset.word] || WORD_MAP[ui.lastWordId];
+      if (!cur) break;
+      const target = WORDS[cur.index + (action === 'next-word' ? 1 : -1)];
+      if (!target) break;
+      try { AudioEngine.playClick(); } catch (err) { /* ignore */ }
+      openWord(target.id);
+      break;
+    }
     case 'speak':
       speakWord(el.dataset.word);
       break;
