@@ -4720,6 +4720,7 @@ function startGame(levelId, source = 'ui') {
   if (!lv) return false;
   /* GitHub 优化版：开局即预热本关语音分片（主题词包 / 变位包），命中时即可发声 */
   if (lv.type === 'conj') {
+    try { localStorage.setItem('parola_conj_warm', '1'); } catch (e) { /* ignore */ }
     if (typeof window.warmAudioPack === 'function') window.warmAudioPack('conj');
   } else if (typeof window.warmAudioForCat === 'function') {
     window.warmAudioForCat(lv.cat);
@@ -5739,6 +5740,12 @@ function openLevelSheet(levelId) {
     return;
   }
   const isConj = lv.type === 'conj';
+  /* GitHub 优化版：打开关卡详情即预热本关语音分片，开局前就有更充裕的下载时间 */
+  if (isConj) {
+    if (typeof window.warmAudioPack === 'function') window.warmAudioPack('conj');
+  } else if (typeof window.warmAudioForCat === 'function') {
+    window.warmAudioForCat(lv.cat);
+  }
   const cat = CATEGORIES[lv.cat];
   const bg = lv.bg || cat.bg;
   const words = isConj ? [] : getWordsByCat(lv.cat);
@@ -6914,11 +6921,15 @@ else boot();
   window.whenAudioPack = whenPack;
   window.audioPackStatus = status;
 
-  /* 首屏 load 之后再启动下载：先预热第一主题（首页/默认关卡用）与变位包；短语包进入页面时按需加载 */
+  /* 首屏 load 之后再启动下载：预热第一主题（首页/默认关卡用）；
+   * 短语包进入短语页时加载，变位包进入变位关详情/开局时加载；
+   * 若用户玩过变位关，则空闲时提前预热变位包。 */
   function kick() {
     setTimeout(function () {
       warmCat('daily');
-      setTimeout(function () { warmPack('conj'); }, 1200);
+      var playedConj = false;
+      try { playedConj = localStorage.getItem('parola_conj_warm') === '1'; } catch (e) { /* ignore */ }
+      if (playedConj) setTimeout(function () { warmPack('conj'); }, 800);
     }, 80);
   }
   if (document.readyState === 'complete') kick();
