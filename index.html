@@ -1427,6 +1427,9 @@ img, svg { display: block; }
   font-size: 32px; letter-spacing: -.7px; line-height: 1.1;
 }
 .prompt-hint { margin-top: 2px; font-size: 11px; font-weight: 500; line-height: 1.35; color: #9A8474; }
+/* 动词变位关：动词下方的中文题干放大加粗，交战中也易辨认 */
+.prompt-hint.is-conj { margin-top: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.4; color: #4A3A2E; letter-spacing: .1px; }
+.prompt-hint.is-conj b { font-weight: 800; color: #241E1A; }
 
 /* ---------------- 飞靶 ---------------- */
 .targets { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -4919,9 +4922,12 @@ function renderPrompt(q) {
     dirEl.classList.add('conj');
     textEl.textContent = q.verb.id;
     textEl.classList.add('is-it');
-    hintEl.textContent = (q.verb.zh ? q.verb.zh + ' · ' : '') + '选出人称 ' + PRONOUNS[q.person].it + '（' + PRONOUNS[q.person].zh + '）的正确变位';
+    hintEl.classList.add('is-conj');
+    hintEl.innerHTML = (q.verb.zh ? `<b>${esc(q.verb.zh)}</b> · ` : '')
+      + `选出人称 <b>${esc(PRONOUNS[q.person].it)}（${esc(PRONOUNS[q.person].zh)}）</b>的正确变位`;
   } else {
     dirEl.classList.remove('conj');
+    hintEl.classList.remove('is-conj');
     if (q.dir === 'zh-it') {
       textEl.textContent = q.word.zh;
       textEl.classList.remove('is-it');
