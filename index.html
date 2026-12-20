@@ -1227,6 +1227,61 @@ img, svg { display: block; }
 /* 细节修正：深色皮肤下卡片阴影 & 输入框自动填充 */
 .skin-blue .search-box, .skin-blue .dash-card, .skin-blue .level-card, .skin-blue .rec-list { box-shadow: var(--mp-shadow); }
 
+/* ============================================================
+ * 赠送内容：开口短语页 + 首页赠品入口 + 变位关卡片
+ * ============================================================ */
+.gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 14px 0; }
+.gift-card {
+  position: relative; display: flex; align-items: center; gap: 7px;
+  min-height: 60px; padding: 9px 9px; border-radius: 16px; overflow: hidden;
+  text-align: left; background: var(--mp-card); border: 1px solid var(--mp-border); box-shadow: var(--mp-shadow);
+  transition: transform .14s ease;
+}
+.gift-card:active { transform: scale(.98); }
+.gift-card::after { content: ""; position: absolute; right: -24px; top: -24px; width: 66px; height: 66px; border-radius: 50%; background: var(--mp-soft); pointer-events: none; }
+.gift-ic { position: relative; z-index: 1; width: 34px; height: 34px; flex: none; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #FFF8EC; }
+.gift-card.phrases .gift-ic { background: linear-gradient(145deg, #E08A62, #A24B3A); }
+.gift-card.conj .gift-ic { background: linear-gradient(145deg, #8876B8, #4C3F86); }
+.gift-ic .ic { width: 18px; height: 18px; }
+.gift-main { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.gift-main b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; color: var(--mp-text); white-space: nowrap; }
+.gift-main span { display: block; margin-top: 1px; font-size: 10px; line-height: 1.35; color: var(--mp-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gift-meta { position: relative; z-index: 1; flex: none; font-size: 10px; font-weight: 800; color: var(--mp-text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gift-meta em { display: block; font-style: normal; font-size: 9px; font-weight: 600; color: var(--mp-text-3); text-align: right; }
+
+.level-card.gift { box-shadow: 0 14px 24px -16px rgba(40, 25, 15, .58), inset 0 0 0 1.5px rgba(255, 224, 156, .66); }
+.preview-words.tall { max-height: 112px; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
+
+/* 开口短语页 */
+.phrases-head { padding: 14px 16px 0; }
+.ph-progress { margin: 12px 14px 0; padding: 12px 14px; border-radius: var(--mp-radius); background: var(--mp-card); border: 1px solid var(--mp-border); box-shadow: var(--mp-shadow); }
+.ph-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--mp-text-2); font-variant-numeric: tabular-nums; }
+.ph-pt-l { display: inline-flex; align-items: center; gap: 5px; }
+.ph-pt-l .ic { width: 15px; height: 15px; color: var(--mp-primary); }
+.ph-pt-l b { font-weight: 800; color: var(--mp-text); }
+.ph-track { height: 7px; margin-top: 8px; border-radius: 99px; background: var(--mp-chip); overflow: hidden; }
+.ph-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--mp-gold), var(--mp-primary)); transition: width .45s cubic-bezier(.2, .8, .3, 1); }
+.ph-note { margin-top: 8px; font-size: 11px; line-height: 1.45; color: var(--mp-text-2); }
+.phrase-list { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 26px; }
+.phrase-scene { background: var(--mp-card); border: 1px solid var(--mp-border); border-radius: var(--mp-radius); box-shadow: var(--mp-shadow); overflow: hidden; }
+.phrase-head { width: 100%; min-height: 68px; padding: 12px 12px 12px 13px; display: flex; align-items: center; gap: 11px; text-align: left; transition: background .15s ease; }
+.phrase-head:active { background: var(--mp-card-2); }
+.ph-ic { width: 40px; height: 40px; flex: none; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: var(--mp-soft); color: var(--mp-primary); }
+.ph-ic .ic { width: 20px; height: 20px; }
+.phrase-scene.open .cat-chev { transform: rotate(0deg); }
+.phrase-rows { display: none; border-top: 1px solid var(--mp-border); }
+.phrase-scene.open .phrase-rows { display: block; }
+.phrase-row { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--mp-border); }
+.phrase-row:last-child { border-bottom: 0; }
+.phrase-main { flex: 1; min-width: 0; min-height: 44px; padding: 4px 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; }
+.phrase-it { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 16.5px; line-height: 1.3; letter-spacing: -.1px; color: var(--mp-text); overflow-wrap: anywhere; }
+.phrase-zh { font-size: 12px; line-height: 1.45; color: var(--mp-text-2); }
+.phrase-btn { width: 44px; height: 44px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--mp-soft); color: var(--mp-primary); transition: transform .14s ease, background .16s ease; }
+.phrase-btn .ic { width: 19px; height: 19px; }
+.phrase-btn:active { transform: scale(.93); }
+.phrase-btn.done { background: rgba(63, 125, 90, .14); color: var(--mp-olive); }
+.phrase-row.heard .phrase-zh::after { content: " · 已跟读"; font-weight: 700; color: var(--mp-olive); }
+
 
 /* ===== 03-game.css ===== */
 /* ============================================================
@@ -1580,6 +1635,13 @@ img, svg { display: block; }
 .result-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 13px; }
 .result-note { margin-top: 8px; text-align: center; font-size: 10.5px; line-height: 1.5; color: var(--mp-text-3); }
 
+/* ---------------- 动词变位特训关 ---------------- */
+.dir-chip.conj { background: linear-gradient(100deg, #6B4FA8, #3E7D5A); color: #FFF8EC; letter-spacing: .3px; }
+.target-word.conj { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 800; font-size: 16.5px; letter-spacing: -.2px; }
+.result-wrong.conj { background: rgba(107, 79, 168, .07); border-color: rgba(107, 79, 168, .2); }
+.result-wrong.conj h4 { color: #6B4FA8; }
+.skin-blue .result-wrong.conj h4 { color: #B9A6F2; }
+
 </style>
 </head>
 <body>
@@ -1820,7 +1882,7 @@ img, svg { display: block; }
               <div class="vocab-head">
                 <div class="page-eyebrow">IL LESSICO</div>
                 <h1 class="page-title">词库</h1>
-                <p class="page-sub" id="vocabSub">5 大主题 · 84 个精选词</p>
+                <p class="page-sub" id="vocabSub">20 大主题 · 1000 个精选词 · 赠 60 句开口短语</p>
               </div>
               <div class="vocab-tools">
                 <label class="search-box" for="vocabSearch">
@@ -1833,7 +1895,12 @@ img, svg { display: block; }
               <div class="vocab-list" id="vocabList"></div>
             </section>
 
-            <!-- ④ 战绩 -->
+            <!-- ④ 开口短语（二级页，赠） -->
+            <section class="page" id="page-phrases" data-page="phrases">
+              <div id="phrasesRoot"></div>
+            </section>
+
+            <!-- ⑤ 战绩 -->
             <section class="page" id="page-stats" data-page="stats">
               <div id="statsRoot"></div>
             </section>
@@ -1943,6 +2010,7 @@ img, svg { display: block; }
           <button type="button" data-page="home">首页</button>
           <button type="button" data-page="game">射击场</button>
           <button type="button" data-page="vocab">词库</button>
+          <button type="button" data-page="phrases">开口短语</button>
           <button type="button" data-page="stats">战绩</button>
           <button type="button" data-page="profile">我的</button>
           <button type="button" data-page="word">单词卡</button>
@@ -1962,71 +2030,1254 @@ img, svg { display: block; }
 </div>
 
 <script>
+/* ===== data-expand-01.js ===== */
+/* ============================================================
+ * data-expand-01.js · 词库扩充（一）：原有 5 大主题补齐到各 50 词
+ * 原始行格式：it|zh|pos|art|ex|exZh
+ * ============================================================ */
+const EXTRA_WORD_RAW = {};
+
+Object.assign(EXTRA_WORD_RAW, {
+  daily: `
+sveglia|闹钟|s.f.|la|La sveglia suona alle sette.|闹钟七点响。
+letto|床|s.m.|il|Faccio il letto ogni mattina.|我每天早上整理床铺。
+cuscino|枕头|s.m.|il|Questo cuscino è molto morbido.|这个枕头很软。
+bagno|浴室|s.m.|il|Il bagno è in fondo al corridoio.|浴室在走廊尽头。
+doccia|淋浴|s.f.|la|Faccio una doccia veloce.|我快速冲个澡。
+specchio|镜子|s.m.|lo|Mi guardo allo specchio.|我照镜子。
+sapone|肥皂|s.m.|il|Lavati le mani con il sapone.|用肥皂洗手。
+asciugamano|毛巾|s.m.|l'|Dammi un asciugamano pulito, per favore.|请给我一条干净毛巾。
+spazzolino|牙刷|s.m.|lo|Ho comprato uno spazzolino nuovo.|我买了一把新牙刷。
+dentifricio|牙膏|s.m.|il|Il dentifricio è quasi finito.|牙膏快用完了。
+colazione|早餐|s.f.|la|La colazione è pronta!|早餐准备好了！
+pranzo|午餐|s.m.|il|A pranzo mangio un panino.|午饭我吃一个三明治。
+cena|晚餐|s.f.|la|La cena è alle otto.|晚饭八点开始。
+arrivederci|再见|inter.||Arrivederci, a domani!|再见，明天见！
+buongiorno|早上好|inter.||Buongiorno, signora Rossi!|早上好，罗西女士！
+buonasera|晚上好|inter.||Buonasera a tutti!|大家晚上好！
+buonanotte|晚安|inter.||Buonanotte, sogni d'oro.|晚安，做个好梦。
+scusa|对不起|inter.||Scusa, non ti avevo visto.|对不起，我刚才没看见你。
+permesso|借过|inter.||Permesso, posso passare?|借过，我可以过去吗？
+piacere|幸会|inter.||Piacere, mi chiamo Luca.|幸会，我叫卢卡。
+signore|先生|s.m.|il|Buongiorno, signore.|您好，先生。
+signora|女士|s.f.|la|La signora è in giardino.|女士在花园里。
+ragazzo|男孩|s.m.|il|Quel ragazzo è mio cugino.|那个男孩是我表弟。
+ragazza|女孩|s.f.|la|La ragazza legge un libro.|那个女孩在看书。
+bambino|小孩|s.m.|il|Il bambino gioca con il cane.|小孩在和狗玩。
+vicino|邻居|s.m.|il|Il mio vicino è molto gentile.|我的邻居很友善。
+porta|门|s.f.|la|Chiudi la porta, per favore.|请把门关上。
+finestra|窗户|s.f.|la|Apri la finestra, che caldo!|把窗户打开，好热！
+tavolo|桌子|s.m.|il|Il libro è sul tavolo.|书在桌子上。
+sedia|椅子|s.f.|la|Siediti su questa sedia.|坐这把椅子吧。
+armadio|衣柜|s.m.|l'|I vestiti sono nell'armadio.|衣服在衣柜里。
+lampada|台灯|s.f.|la|La lampada è accesa.|台灯亮着。
+interruttore|开关|s.m.|l'|Dov'è l'interruttore della luce?|电灯开关在哪儿？
+pigiama|睡衣|s.m.|il|Metto il pigiama e vado a letto.|我穿上睡衣去睡觉。
+`,
+
+  food: `
+riso|米饭|s.m.|il|Il riso è pronto.|米饭做好了。
+zuppa|汤|s.f.|la|La zuppa è calda.|汤很烫。
+insalata|沙拉|s.f.|l'|Prendo un'insalata mista.|我要一份混合沙拉。
+pomodoro|番茄|s.m.|il|Il pomodoro è maturo.|番茄熟了。
+patata|土豆|s.f.|la|Le patate sono nel forno.|土豆在烤箱里。
+cipolla|洋葱|s.f.|la|La cipolla mi fa piangere.|洋葱让我流泪。
+aglio|大蒜|s.m.|l'|Aggiungo un po' di aglio.|我加一点大蒜。
+limone|柠檬|s.m.|il|Metto il limone nel tè.|我往茶里放柠檬。
+arancia|橙子|s.f.|l'|Questa arancia è dolcissima.|这个橙子特别甜。
+fragola|草莓|s.f.|la|La fragola è rossa.|草莓是红色的。
+ciliegia|樱桃|s.f.|la|Una ciliegia tira l'altra.|一颗樱桃接着一颗。
+pesca|桃子|s.f.|la|La pesca è succosa.|桃子多汁。
+pera|梨|s.f.|la|Mangio una pera dopo cena.|晚饭后我吃一个梨。
+banana|香蕉|s.f.|la|La banana è gialla.|香蕉是黄色的。
+biscotto|饼干|s.m.|il|Ho mangiato un biscotto.|我吃了一块饼干。
+torta|蛋糕|s.f.|la|La torta è per il compleanno.|蛋糕是给生日准备的。
+cornetto|牛角包|s.m.|il|Prendo un cornetto al bar.|我在咖啡店买一个牛角包。
+panino|三明治|s.m.|il|Il panino al prosciutto è buonissimo.|火腿三明治太好吃了。
+farina|面粉|s.f.|la|Serve la farina per il pane.|做面包需要面粉。
+zucchero|糖|s.m.|lo|Quanto zucchero vuoi nel caffè?|咖啡里要放多少糖？
+sale|盐|s.m.|il|Manca un po' di sale.|少了点盐。
+pepe|胡椒|s.m.|il|Vuoi del pepe sulla pasta?|意面上要加点胡椒吗？
+olio|油|s.m.|l'|Questo olio d'oliva è ottimo.|这款橄榄油很棒。
+burro|黄油|s.m.|il|Metto il burro sul pane.|我把黄油涂在面包上。
+prosciutto|火腿|s.m.|il|Vorrei due etti di prosciutto.|我要二百克火腿。
+pollo|鸡肉|s.m.|il|Stasera mangiamo il pollo.|今晚我们吃鸡肉。
+manzo|牛肉|s.m.|il|Il manzo è troppo cotto.|牛肉煮得太老了。
+ristorante|餐厅|s.m.|il|Il ristorante è pieno stasera.|今晚餐厅满座。
+menu|菜单|s.m.|il|Posso vedere il menu?|我能看看菜单吗？
+cameriere|服务员|s.m.|il|Chiamiamo il cameriere.|我们叫一下服务员。
+forchetta|叉子|s.f.|la|Mi passa una forchetta?|能递给我一把叉子吗？
+coltello|刀|s.m.|il|Il coltello taglia bene.|这把刀很锋利。
+cucchiaio|勺子|s.m.|il|Lo zucchero si prende con il cucchiaio.|糖用勺子取。
+bicchiere|杯子|s.m.|il|Un bicchiere d'acqua, per favore.|请给我一杯水。
+`,
+
+  city: `
+banca|银行|s.f.|la|La banca apre alle otto e mezza.|银行八点半开门。
+posta|邮局|s.f.|la|Vado in posta a spedire un pacco.|我去邮局寄包裹。
+farmacia|药店|s.f.|la|La farmacia è chiusa la domenica.|药店周日关门。
+ospedale|医院|s.m.|l'|L'ospedale è vicino alla stazione.|医院在车站附近。
+scuola|学校|s.f.|la|I bambini vanno a scuola a piedi.|孩子们走路上学。
+università|大学|s.f.|l'|Studio all'università di Bologna.|我在博洛尼亚大学读书。
+biblioteca|图书馆|s.f.|la|La biblioteca è silenziosa.|图书馆很安静。
+teatro|剧院|s.m.|il|Questa sera c'è uno spettacolo al teatro.|今晚剧院有演出。
+cinema|电影院|s.m.|il|Andiamo al cinema? C'è un bel film.|我们去电影院吗？有部好电影。
+negozio|商店|s.m.|il|Il negozio apre alle nove.|商店九点开门。
+mercato|集市|s.m.|il|Al mercato compro la frutta fresca.|我在集市买新鲜水果。
+supermercato|超市|s.m.|il|Il supermercato è grande.|这家超市很大。
+parco|公园|s.m.|il|Nel parco ci sono molti alberi.|公园里有很多树。
+giardino|花园|s.m.|il|Il giardino è pieno di fiori.|花园里开满了花。
+vicolo|小巷|s.m.|il|È un vicolo stretto e tranquillo.|这是一条又窄又安静的小巷。
+viale|大道|s.m.|il|Passeggiamo lungo il viale.|我们沿着大道散步。
+semaforo|红绿灯|s.m.|il|Fermati al semaforo rosso.|红灯时停下。
+incrocio|十字路口|s.m.|l'|Gira a destra all'incrocio.|在路口右转。
+marciapiede|人行道|s.m.|il|Cammina sul marciapiede.|走人行道上。
+auto|汽车|s.f.|l'|L'auto è parcheggiata qui.|车停在这里。
+autobus|公交车|s.m.|l'|L'autobus arriva tra cinque minuti.|公交车五分钟到。
+bicicletta|自行车|s.f.|la|Vado al lavoro in bicicletta.|我骑自行车上班。
+taxi|出租车|s.m.|il|Chiamiamo un taxi.|我们叫辆出租车吧。
+metropolitana|地铁|s.f.|la|La metropolitana è più veloce.|地铁更快。
+traghetto|渡轮|s.m.|il|Il traghetto parte dal porto.|渡轮从港口出发。
+aereo|飞机|s.m.|l'|L'aereo decolla alle dieci.|飞机十点起飞。
+volo|航班|s.m.|il|Il volo per Parigi è in ritardo.|飞往巴黎的航班延误了。
+binario|站台|s.m.|il|Il treno parte dal binario tre.|火车从三号站台出发。
+fermata|公交站|s.f.|la|La fermata è proprio qui.|车站就在这儿。
+parcheggio|停车场|s.m.|il|Non c'è parcheggio in centro.|市中心没有停车场。
+traffico|交通|s.m.|il|C'è molto traffico stamattina.|今天早上堵车很厉害。
+centro|市中心|s.m.|il|Il centro è pieno di turisti.|市中心挤满了游客。
+quartiere|街区|s.m.|il|Il quartiere è vivace e sicuro.|这个街区热闹又安全。
+castello|城堡|s.m.|il|Il castello è sulla collina.|城堡在山丘上。
+`,
+
+  mood: `
+arrabbiato|生气的|agg.||Perché sei arrabbiato con me?|你为什么生我的气？
+nervoso|紧张的|agg.||Sono nervoso prima dell'esame.|考试前我很紧张。
+annoiato|无聊的|agg.||Mi sento annoiato a casa.|我在家觉得无聊。
+contento|高兴的|agg.||Sono contento del risultato.|我对结果很满意。
+emozionato|激动的|agg.||Sono emozionato per il viaggio.|我为这次旅行感到兴奋。
+preoccupato|担心的|agg.||Mia madre è preoccupata per me.|我妈妈为我担心。
+sorpreso|惊讶的|agg.||Sono sorpreso della notizia.|听到这个消息我很惊讶。
+orgoglioso|自豪的|agg.||Sono orgoglioso di te.|我为你感到骄傲。
+timido|害羞的|agg.||Da piccolo ero molto timido.|小时候我很害羞。
+gentile|友善的|agg.||Il cameriere è stato gentile.|服务员很友善。
+pazzo|疯狂的|agg.||Sei pazzo a uscire con questa pioggia!|下这么大雨你还出门，疯了！
+calmo|平静的|agg.||Resta calmo e respira.|保持冷静，深呼吸。
+sereno|宁静的|agg.||Oggi il cielo è sereno.|今天天空晴朗宁静。
+grato|感激的|agg.||Ti sono molto grato.|我非常感激你。
+curioso|好奇的|agg.||Sono curioso di sapere come va.|我很好奇事情进展如何。
+innamorato|恋爱的|agg.||È innamorato di lei.|他爱上了她。
+solitario|孤单的|agg.||A volte mi sento solitario.|有时我感到孤单。
+ottimista|乐观的|agg.||Sono ottimista sul futuro.|我对未来很乐观。
+pessimista|悲观的|agg.||Non essere pessimista!|别这么悲观！
+permaloso|爱记仇的|agg.||È un po' permaloso, attenzione.|他有点爱记仇，注意点。
+noioso|烦人的|agg.||Che film noioso!|这电影真无聊！
+divertente|有趣的|agg.||La lezione è stata divertente.|这节课很有趣。
+commovente|感人的|agg.||Questa storia è commovente.|这个故事很感人。
+spaventoso|可怕的|agg.||Il buio mi sembra spaventoso.|我觉得黑暗很可怕。
+strano|奇怪的|agg.||Che rumore strano!|多奇怪的声音！
+stufo|腻烦的|agg.||Sono stufo di aspettare.|我等腻了。
+agitato|焦躁的|agg.||Era agitato prima della partita.|比赛前他很焦躁。
+rilassato|放松的|agg.||Dopo la doccia sono rilassato.|洗完澡我很放松。
+concentrato|专注的|agg.||Devi essere concentrato per sparare.|射击时你要专注。
+distratto|分心的|agg.||Scusa, ero distratto.|抱歉，我刚才分心了。
+sensibile|敏感的|agg.||È una persona sensibile.|她是个敏感的人。
+sincero|真诚的|agg.||Sii sincero con me.|对我真诚一点。
+paziente|有耐心的|agg.||Il maestro è molto paziente.|老师很有耐心。
+testardo|固执的|agg.||Mio nonno è testardo.|我爷爷很固执。
+`,
+
+  holiday: `
+vacanza|假期|s.f.|la|Finalmente in vacanza!|终于放假了！
+Natale|圣诞节|s.m.|il|A Natale torno a casa.|圣诞节我回家。
+Pasqua|复活节|s.f.|la|A Pasqua andiamo al mare.|复活节我们去海边。
+compleanno|生日|s.m.|il|Domani è il mio compleanno.|明天是我的生日。
+auguri|祝福|s.m.|gli|Tanti auguri per il tuo compleanno!|祝你生日快乐！
+candela|蜡烛|s.f.|la|Spegni le candele e esprimi un desiderio.|吹灭蜡烛许个愿吧。
+panettone|潘妮托妮|s.m.|il|Il panettone si mangia a Natale.|潘妮托妮是圣诞节吃的。
+brindisi|干杯|s.m.|il|Facciamo un brindisi alla salute!|我们为健康干杯！
+fuochi d'artificio|烟花|s.m.|i|I fuochi d'artificio illuminano il cielo.|烟花照亮了夜空。
+carnevale|狂欢节|s.m.|il|A Venezia il carnevale è famoso.|威尼斯的狂欢节很有名。
+maschera|面具|s.f.|la|Indossa una maschera elegante.|戴上一个优雅的面具。
+costume|服装|s.m.|il|Il costume di Carnevale è colorato.|狂欢节服装五颜六色。
+basilica|大教堂|s.f.|la|La basilica di San Pietro è immensa.|圣彼得大教堂宏伟无比。
+monumento|纪念碑|s.m.|il|Questo monumento è dedicato ai soldati.|这座纪念碑是为士兵而建的。
+turista|游客|s.m.|il|Molti turisti visitano il Colosseo.|许多游客参观斗兽场。
+guida|导游|s.f.|la|La guida parla cinese.|导游会说中文。
+souvenir|纪念品|s.m.|il|Ho comprato un souvenir per te.|我给你买了个纪念品。
+cartolina|明信片|s.f.|la|Ti mando una cartolina da Roma.|我从罗马给你寄张明信片。
+bagaglio|行李|s.m.|il|Il mio bagaglio è ancora all'aeroporto.|我的行李还在机场。
+passaporto|护照|s.m.|il|Mostri il passaporto, per favore.|请出示护照。
+crociera|邮轮旅行|s.f.|la|Una crociera nel Mediterraneo.|一次地中海邮轮旅行。
+campeggio|露营|s.m.|il|D'estate andiamo in campeggio.|夏天我们去露营。
+escursione|远足|s.f.|l'|L'escursione in montagna dura sei ore.|山间远足要六个小时。
+prenotazione|预订|s.f.|la|Ho una prenotazione a nome Wang.|我有一张以王为名的预订。
+reception|前台|s.f.|la|La reception è al piano terra.|前台在一楼。
+camera|房间|s.f.|la|La camera doppia costa cento euro.|双人间一百欧。
+pensione|民宿|s.f.|la|Dormiamo in una piccola pensione.|我们住在一家小民宿。
+festeggiare|庆祝|v.||Festeggiamo il tuo compleanno!|我们来庆祝你的生日！
+visitare|参观|v.||Vogliamo visitare il museo Vaticano.|我们想参观梵蒂冈博物馆。
+partire|出发|v.||Partiamo domani mattina alle sette.|我们明天早上七点出发。
+`
+});
+
+
+/* ===== data-expand-02.js ===== */
+/* ============================================================
+ * data-expand-02.js · 词库扩充（二）：高频动词 / 常用形容词 / 家庭亲友 / 身体与健康
+ * ============================================================ */
+Object.assign(EXTRA_WORD_RAW, {
+  verbs: `
+parlare|说话|v.||Parlo italiano ogni giorno.|我每天说意大利语。
+credere|相信|v.||Credo alle tue parole.|我相信你的话。
+prendere|拿；乘坐|v.||Prendiamo il treno delle otto.|我们坐八点的火车。
+finire|结束|v.||Il film finisce tardi.|电影很晚才结束。
+essere|是|v.||Sono uno studente.|我是一名学生。
+avere|有|v.||Ho due biglietti.|我有两张票。
+fare|做|v.||Cosa fai stasera?|你今晚做什么？
+andare|去|v.||Andiamo al parco insieme.|我们一起去公园吧。
+stare|待；处于|v.||Sto bene, grazie.|我很好，谢谢。
+venire|来|v.||Vieni a cena da noi?|你来我们家吃晚饭吗？
+dire|说；告诉|v.||Come si dice in italiano?|这个用意大利语怎么说？
+potere|能够|v.||Posso aiutarti?|我能帮你吗？
+volere|想要|v.||Voglio imparare l'italiano.|我想学意大利语。
+dovere|必须|v.||Devo andare adesso.|我现在必须走了。
+sapere|知道|v.||Non so dov'è.|我不知道它在哪儿。
+uscire|出去|v.||Usciamo dopo cena.|晚饭后我们出去吧。
+vedere|看见|v.||Vedi quella chiesa?|你看见那座教堂了吗？
+scrivere|写|v.||Scrivo una lettera a mia nonna.|我给奶奶写封信。
+leggere|读|v.||Mi piace leggere la sera.|我喜欢晚上读书。
+capire|明白|v.||Capisco quello che dici.|我明白你说的。
+aprire|打开|v.||Apri la porta, per favore.|请把门打开。
+chiudere|关闭|v.||Chiudi la finestra, c'è vento.|关上窗户，有风。
+comprare|买|v.||Compro il pane ogni mattina.|我每天早上买面包。
+pagare|付款|v.||Pago io il caffè.|咖啡我请。
+lavorare|工作|v.||Lavoro in un ufficio.|我在办公室工作。
+studiare|学习|v.||Studio italiano da un anno.|我学意大利语一年了。
+abitare|居住|v.||Abito vicino al centro.|我住在市中心附近。
+cercare|寻找|v.||Cerco le chiavi di casa.|我在找家里的钥匙。
+trovare|找到|v.||Non trovo il telefono.|我找不到手机。
+portare|带来|v.||Porto io il dolce.|我来带甜点。
+mettere|放置|v.||Metto lo zaino sulla sedia.|我把背包放在椅子上。
+tenere|握着；拿着|v.||Tieni tu la mappa.|你拿着地图。
+lasciare|留下|v.||Lascio la valigia in albergo.|我把行李箱留在旅馆。
+entrare|进入|v.||Entriamo in chiesa in silenzio.|我们安静地走进教堂。
+salire|上去|v.||Saliamo sul treno.|我们上火车。
+scendere|下来|v.||Scendiamo alla prossima fermata.|我们在下一站下车。
+chiamare|叫；打电话|v.||Chiamo un taxi, va bene?|我叫辆出租车，好吗？
+rispondere|回答|v.||Non risponde nessuno.|没人应答。
+chiedere|询问|v.||Chiedo un'informazione.|我打听一个信息。
+dare|给|v.||Ti do il mio numero.|我把我的号码给你。
+ricevere|收到|v.||Hai ricevuto il mio messaggio?|你收到我的消息了吗？
+conoscere|认识|v.||Conosci quella ragazza?|你认识那个女孩吗？
+pensare|思考|v.||Penso spesso a Roma.|我常常想起罗马。
+ricordare|记得|v.||Ricordi il suo nome?|你记得他的名字吗？
+dimenticare|忘记|v.||Dimentico sempre le chiavi.|我总是忘带钥匙。
+iniziare|开始|v.||Iniziamo la lezione alle nove.|我们九点开始上课。
+scegliere|选择|v.||Scegli tu il vino.|你来选酒吧。
+seguire|跟随|v.||Seguitemi, per favore.|请跟我来。
+sentire|听；感觉|v.||Sento un bel profumo di caffè.|我闻到一股咖啡香。
+guardare|看；注视|v.||Guardo le vetrine.|我看橱窗。
+`,
+
+  adj: `
+grande|大的|agg.||Roma è una città grande.|罗马是座大城市。
+piccolo|小的|agg.||Abitiamo in un piccolo paese.|我们住在一个小村庄。
+nuovo|新的|agg.||Ho un telefono nuovo.|我有个新手机。
+vecchio|旧的；年老的|agg.||Questo libro è vecchio.|这本书很旧。
+buono|好的|agg.||Il pane è molto buono.|面包很好吃。
+cattivo|坏的|agg.||Non è un cattivo ragazzo.|他不是坏孩子。
+bello|美的|agg.||Che bel panorama!|多美的风景！
+brutto|丑的；糟的|agg.||Oggi il tempo è brutto.|今天天气很糟。
+giovane|年轻的|agg.||È una ragazza giovane e allegra.|她是个年轻开朗的女孩。
+alto|高的|agg.||Mio fratello è molto alto.|我哥哥很高。
+basso|矮的；低的|agg.||Il tavolo è troppo basso.|这张桌子太矮了。
+lungo|长的|agg.||Questo film è troppo lungo.|这部电影太长了。
+corto|短的|agg.||La gonna è troppo corta.|裙子太短了。
+largo|宽的|agg.||Il viale è molto largo.|这条大道很宽。
+stretto|窄的|agg.||Il vicolo è stretto.|这条小巷很窄。
+forte|强壮的；浓的|agg.||Il caffè è troppo forte.|咖啡太浓了。
+debole|虚弱的|agg.||Mi sento debole oggi.|我今天感觉虚弱。
+veloce|快的|agg.||Il treno è veloce.|火车很快。
+lento|慢的|agg.||Internet è un po' lento.|网有点慢。
+caldo|热的|agg.||Oggi fa molto caldo.|今天很热。
+freddo|冷的|agg.||L'acqua è troppo fredda.|水太凉了。
+facile|容易的|agg.||Questo esercizio è facile.|这道练习很容易。
+difficile|困难的|agg.||L'italiano non è difficile.|意大利语不难。
+caro|昂贵的；亲爱的|agg.||Questo ristorante è caro.|这家餐厅很贵。
+economico|便宜的|agg.||Il menu è molto economico.|这份套餐很实惠。
+pieno|满的|agg.||Il locale è pieno.|店里满座。
+vuoto|空的|agg.||Il bicchiere è vuoto.|杯子是空的。
+pulito|干净的|agg.||Il bagno è pulito.|浴室很干净。
+sporco|脏的|agg.||Le tue scarpe sono sporche.|你的鞋脏了。
+ricco|富有的|agg.||È un uomo ricco.|他是个有钱人。
+povero|贫穷的|agg.||Non sono povero, sono solo attento.|我不穷，只是会精打细算。
+famoso|著名的|agg.||Questo attore è famoso.|这位演员很有名。
+importante|重要的|agg.||È una data importante.|这是一个重要的日子。
+utile|有用的|agg.||Questa mappa è utile.|这张地图很有用。
+inutile|无用的|agg.||È un consiglio inutile.|这是个没用的建议。
+possibile|可能的|agg.||Se possibile, vorrei un tavolo vicino alla finestra.|如果可能，我想要靠窗的桌子。
+impossibile|不可能的|agg.||È impossibile finire oggi.|今天完成是不可能的。
+pronto|准备好的|agg.||Il pranzo è pronto.|午饭准备好了。
+aperto|开着的|agg.||Il museo è aperto anche di sera.|博物馆晚上也开放。
+chiuso|关着的|agg.||Domani il negozio è chiuso.|明天商店关门。
+primo|第一的|agg.||È il primo giorno di scuola.|这是开学第一天。
+ultimo|最后的|agg.||Questo è l'ultimo treno.|这是最后一班火车。
+stesso|相同的|agg.||Abbiamo lo stesso libro.|我们有同一本书。
+diverso|不同的|agg.||Ogni città è diversa.|每座城市都不一样。
+giusto|正确的|agg.||Questo è il prezzo giusto.|这是合适的价格。
+sbagliato|错误的|agg.||Hai preso l'autobus sbagliato.|你坐错公交车了。
+leggero|轻的|agg.||La valigia è leggera.|行李箱很轻。
+pesante|重的|agg.||Questa borsa è pesante.|这个包很重。
+morbido|柔软的|agg.||Il letto è morbido.|床很软。
+duro|硬的|agg.||Il pane è troppo duro.|面包太硬了。
+`,
+
+  family: `
+madre|母亲|s.f.|la|Mia madre cucina benissimo.|我妈妈做饭很棒。
+padre|父亲|s.m.|il|Mio padre lavora a Milano.|我爸爸在米兰工作。
+genitori|父母|s.m.|i|I miei genitori vivono in Cina.|我父母住在中国。
+figlio|儿子|s.m.|il|Il loro figlio ha cinque anni.|他们的儿子五岁了。
+figlia|女儿|s.f.|la|Sua figlia studia medicina.|他女儿学医。
+fratello|兄弟|s.m.|il|Mio fratello maggiore vive a Roma.|我哥哥住在罗马。
+sorella|姐妹|s.f.|la|Mia sorella è più giovane di me.|我妹妹比我小。
+nonno|爷爷；外公|s.m.|il|Mio nonno ha ottant'anni.|我爷爷八十岁了。
+nonna|奶奶；外婆|s.f.|la|La nonna prepara i biscotti.|奶奶在做饼干。
+zio|叔叔；舅舅|s.m.|lo|Mio zio abita a Torino.|我叔叔住在都灵。
+zia|阿姨；姑姑|s.f.|la|Mia zia è una maestra.|我姑姑是老师。
+cugino|表兄弟|s.m.|il|Mio cugino gioca a calcio.|我表弟踢足球。
+cugina|表姐妹|s.f.|la|Sua cugina parla inglese.|他表姐会说英语。
+marito|丈夫|s.m.|il|Suo marito è medico.|她丈夫是医生。
+moglie|妻子|s.f.|la|Mia moglie è cinese.|我妻子是中国人。
+fidanzato|男朋友|s.m.|il|Il suo fidanzato è simpatico.|她男朋友很讨喜。
+fidanzata|女朋友|s.f.|la|Presento la mia fidanzata.|我介绍一下我的女朋友。
+suocera|婆婆；岳母|s.f.|la|La suocera abita qui vicino.|婆婆住在附近。
+suocero|公公；岳父|s.m.|il|Mio suocero ama il giardinaggio.|我岳父喜欢园艺。
+nipote|侄子；孙子|s.m.|il|Mio nipote ha tre anni.|我侄子三岁。
+parente|亲戚|s.m.|il|È un parente di mio padre.|他是我父亲的一个亲戚。
+coppia|夫妻；情侣|s.f.|la|La coppia ha due figli.|这对夫妻有两个孩子。
+amica|女性朋友|s.f.|l'|La mia amica si chiama Giulia.|我的女性朋友叫朱莉娅。
+compagno|同伴；同学|s.m.|il|Il mio compagno di classe è cinese.|我的同班同学是中国人。
+neonato|新生儿|s.m.|il|Il neonato dorme tutto il giorno.|新生儿整天都在睡。
+gemelli|双胞胎|s.m.|i|Sono gemelli ma diversi.|他们是双胞胎但性格不同。
+ospite|客人|s.m.|l'|Abbiamo un ospite a cena.|我们有客人来吃晚饭。
+padrone|主人；房东|s.m.|il|Il padrone di casa è gentile.|房东很友善。
+babysitter|保姆|s.f.|la|La babysitter arriva alle sei.|保姆六点到。
+matrimonio|婚礼|s.m.|il|Il matrimonio sarà in giugno.|婚礼将在六月举行。
+anniversario|周年纪念|s.m.|l'|Oggi è il nostro anniversario.|今天是我们的纪念日。
+amore|爱|s.m.|l'|L'amore è importante.|爱很重要。
+abbraccio|拥抱|s.m.|l'|Ti mando un abbraccio.|给你一个拥抱。
+bacio|亲吻|s.m.|il|Un bacio alla nonna!|亲亲奶奶！
+litigio|争吵|s.m.|il|Hanno avuto un litigio.|他们吵了一架。
+pace|和睦；和平|s.f.|la|Voglio la pace in famiglia.|我希望家庭和睦。
+rispetto|尊重|s.m.|il|Il rispetto è alla base di tutto.|尊重是一切的基础。
+fiducia|信任|s.f.|la|Ho piena fiducia in te.|我完全信任你。
+cura|照顾|s.f.|la|La cura dei bambini richiede pazienza.|照顾孩子需要耐心。
+compagnia|陪伴|s.f.|la|Grazie per la compagnia.|谢谢你的陪伴。
+dialogo|对话|s.m.|il|Il dialogo aiuta a capirsi.|对话有助于互相理解。
+segreto|秘密|s.m.|il|Puoi tenere un segreto?|你能保守秘密吗？
+promessa|承诺|s.f.|la|Mantieni la tua promessa.|遵守你的承诺。
+nome|名字|s.m.|il|Il mio nome è Tao.|我的名字叫涛。
+cognome|姓氏|s.m.|il|Come si scrive il tuo cognome?|你的姓怎么写？
+età|年龄|s.f.|l'|Che età hai?|你多大了？
+adulto|成年人|s.m.|l'|Un adulto dovrebbe saperlo.|成年人应该知道这个。
+anziano|老人|s.m.|l'|L'anziano cammina lentamente.|老人走得很慢。
+single|单身的|agg.||Da due anni è single.|他单身两年了。
+persona|人|s.f.|la|È una persona molto gentile.|她是个非常友善的人。
+`,
+
+  body: `
+corpo|身体|s.m.|il|Il corpo umano è una macchina perfetta.|人体是一台精密的机器。
+testa|头|s.f.|la|Mi fa male la testa.|我头疼。
+capelli|头发|s.m.|i|Ha i capelli neri.|他有一头黑发。
+viso|脸|s.m.|il|Lavati il viso con acqua fresca.|用凉水洗洗脸。
+occhio|眼睛|s.m.|l'|Chiudi un occhio e mira.|闭上一只眼睛瞄准。
+orecchio|耳朵|s.m.|l'|Mi fa male l'orecchio.|我耳朵疼。
+naso|鼻子|s.m.|il|Il naso è rosso per il freddo.|鼻子冻红了。
+bocca|嘴|s.f.|la|Apri la bocca, per favore.|请张开嘴。
+dente|牙齿|s.m.|il|Mi lavo i denti tre volte al giorno.|我每天刷三次牙。
+lingua|舌头；语言|s.f.|la|La lingua italiana è musicale.|意大利语很好听。
+collo|脖子|s.m.|il|Mi fa male il collo.|我脖子疼。
+spalla|肩膀|s.f.|la|Ho una borsa sulla spalla.|我肩上挎着一个包。
+braccio|手臂|s.m.|il|Alza il braccio, per favore.|请抬起手臂。
+mano|手|s.f.|la|Lavati le mani prima di mangiare.|饭前洗手。
+dito|手指|s.m.|il|Mi sono tagliato un dito.|我割破了一根手指。
+gamba|腿|s.f.|la|Mi fa male la gamba destra.|我右腿疼。
+ginocchio|膝盖|s.m.|il|Ho il ginocchio gonfio.|我膝盖肿了。
+piede|脚|s.m.|il|Mi fa male il piede.|我脚疼。
+schiena|背|s.f.|la|Ho mal di schiena.|我背疼。
+cuore|心脏；心|s.m.|il|Il cuore batte forte.|心跳得很快。
+stomaco|胃|s.m.|lo|Ho lo stomaco vuoto.|我胃里空空。
+polmone|肺|s.m.|il|Il fumo fa male ai polmoni.|吸烟伤肺。
+sangue|血液|s.m.|il|Il sangue è rosso.|血是红色的。
+osso|骨头|s.m.|l'|Mi sono rotto un osso.|我骨折了。
+pelle|皮肤|s.f.|la|La pelle è molto secca.|皮肤很干。
+muscolo|肌肉|s.m.|il|Mi fa male ogni muscolo.|我浑身肌肉酸痛。
+cervello|大脑|s.m.|il|Il cervello ha bisogno di riposo.|大脑需要休息。
+voce|声音；嗓子|s.f.|la|Ho perso la voce.|我嗓子哑了。
+respiro|呼吸|s.m.|il|Fai un respiro profondo.|深呼吸一下。
+salute|健康|s.f.|la|La salute viene prima di tutto.|健康高于一切。
+malattia|疾病|s.f.|la|È una malattia stagionale.|这是季节性疾病。
+febbre|发烧|s.f.|la|Ho la febbre alta.|我高烧。
+raffreddore|感冒|s.m.|il|Ho preso un raffreddore.|我感冒了。
+tosse|咳嗽|s.f.|la|Ho una tosse fastidiosa.|我咳嗽很烦人。
+mal di testa|头痛|s.m.|il|Ho un forte mal di testa.|我头疼得厉害。
+mal di gola|嗓子疼|s.m.|il|Ho mal di gola da ieri.|我从昨天开始嗓子疼。
+medicina|药|s.f.|la|La medicina è amara.|这药很苦。
+pillola|药片|s.f.|la|Prendi una pillola dopo cena.|晚饭后吃一片药。
+medico|医生|s.m.|il|Devo prenotare una visita dal medico.|我得预约看医生。
+infermiera|护士|s.f.|l'|L'infermiera mi ha fatto l'iniezione.|护士给我打了针。
+dentista|牙医|s.m.|il|Il dentista mi ha curato il dente.|牙医给我治了牙。
+farmacista|药剂师|s.m.|il|Chiedi al farmacista.|去问药剂师。
+visita|看诊；拜访|s.f.|la|La visita è durata mezz'ora.|看诊持续了半小时。
+guarire|痊愈|v.||Guarisco in due giorni.|我两天就痊愈。
+ferita|伤口|s.f.|la|La ferita è quasi guarita.|伤口差不多好了。
+dolore|疼痛|s.m.|il|Sento un dolore alla schiena.|我感到背疼。
+allergia|过敏|s.f.|l'|Ho un'allergia ai pollini.|我对花粉过敏。
+vaccino|疫苗|s.m.|il|Il vaccino è sicuro.|疫苗是安全的。
+pronto soccorso|急诊室|s.m.|il|Andiamo al pronto soccorso.|我们去急诊。
+ambulanza|救护车|s.f.|l'|Chiamate un'ambulanza!|快叫救护车！
+`
+});
+
+
+/* ===== data-expand-03.js ===== */
+/* ============================================================
+ * data-expand-03.js · 词库扩充（三）：服饰穿搭 / 居家物品 / 校园学习 / 职场办公
+ * ============================================================ */
+Object.assign(EXTRA_WORD_RAW, {
+  clothes: `
+vestito|连衣裙；衣服|s.m.|il|Questo vestito ti sta benissimo.|这件衣服很适合你。
+abito|西装；服装|s.m.|l'|Per il matrimonio indosso un abito elegante.|婚礼上我穿一身优雅的西装。
+camicia|衬衫|s.f.|la|La camicia è bianca.|衬衫是白色的。
+maglietta|T 恤|s.f.|la|La maglietta è di cotone.|这件 T 恤是棉的。
+maglione|毛衣|s.m.|il|Metto un maglione perché fa freddo.|天冷，我穿件毛衣。
+giacca|夹克|s.f.|la|La giacca è troppo pesante.|这件夹克太重了。
+cappotto|大衣|s.m.|il|Il cappotto è nuovo.|这件大衣是新的。
+pantaloni|裤子|s.m.|i|Questi pantaloni sono troppo stretti.|这条裤子太紧了。
+jeans|牛仔裤|s.m.|i|I jeans sono comodi.|牛仔裤很舒服。
+gonna|裙子|s.f.|la|La gonna è lunga.|裙子很长。
+bermuda|短裤|s.m.|i|I bermuda sono perfetti per l'estate.|短裤很适合夏天。
+scarpe|鞋子|s.f.|le|Le scarpe sono nuove.|鞋子是新的。
+stivale|靴子|s.m.|lo|Questo stivale è di pelle.|这只靴子是皮的。
+sandalo|凉鞋|s.m.|il|Il sandalo è comodo.|凉鞋很舒服。
+calza|袜子|s.f.|la|La calza ha un buco.|袜子上有个洞。
+cappello|帽子|s.m.|il|Il cappello ti sta bene.|这帽子很适合你。
+sciarpa|围巾|s.f.|la|Metti la sciarpa, fa freddo.|围上围巾，天冷。
+guanti|手套|s.m.|i|Ho perso i guanti.|我把手套丢了。
+cintura|腰带|s.f.|la|La cintura è di cuoio.|腰带是皮的。
+cravatta|领带|s.f.|la|La cravatta è troppo colorata.|领带颜色太艳了。
+borsa|包|s.f.|la|La borsa è molto grande.|包很大。
+zaino|背包|s.m.|lo|Lo zaino pesa troppo.|背包太重了。
+portafoglio|钱包|s.m.|il|Ho lasciato il portafoglio a casa.|我把钱包落在家里了。
+occhiali|眼镜|s.m.|gli|Metto gli occhiali per leggere.|我戴眼镜看书。
+orologio|手表|s.m.|l'|Questo orologio era di mio nonno.|这块表是我爷爷的。
+anello|戒指|s.m.|l'|L'anello è d'argento.|戒指是银的。
+collana|项链|s.f.|la|La collana è molto delicata.|这条项链很精致。
+orecchino|耳环|s.m.|l'|Ho perso un orecchino.|我丢了一只耳环。
+bracciale|手链|s.m.|il|Il bracciale è un regalo.|手链是份礼物。
+gioiello|珠宝|s.m.|il|Questo gioiello è prezioso.|这件珠宝很珍贵。
+stoffa|布料|s.f.|la|La stoffa è morbida.|布料很软。
+lana|羊毛|s.f.|la|Questo maglione è di lana.|这件毛衣是羊毛的。
+cotone|棉花|s.m.|il|La camicia è di puro cotone.|这件衬衫是纯棉的。
+seta|丝绸|s.f.|la|La sciarpa è di seta.|围巾是丝绸的。
+velluto|天鹅绒|s.m.|il|Il vestito di velluto è elegante.|天鹅绒裙子很优雅。
+bottone|纽扣|s.m.|il|Manca un bottone.|掉了一颗纽扣。
+cerniera|拉链|s.f.|la|La cerniera è rotta.|拉链坏了。
+tasca|口袋|s.f.|la|Le chiavi sono in tasca.|钥匙在口袋里。
+manica|袖子|s.f.|la|La manica è troppo lunga.|袖子太长了。
+taglia|尺码|s.f.|la|Che taglia porti?|你穿多大码？
+colore|颜色|s.m.|il|Che colore preferisci?|你喜欢什么颜色？
+moda|时尚|s.f.|la|Milano è la capitale della moda.|米兰是时尚之都。
+taglio|剪裁；发型|s.m.|il|Mi piace il tuo taglio di capelli.|我喜欢你的发型。
+parrucchiere|理发师|s.m.|il|Vado dal parrucchiere domani.|我明天去理发店。
+trucco|化妆|s.m.|il|Questo trucco è leggero.|这个妆很淡。
+profumo|香水|s.m.|il|Che bel profumo!|好香的香水！
+asciugacapelli|吹风机|s.m.|l'|L'asciugacapelli è in bagno.|吹风机在浴室。
+spazzola|梳子；刷子|s.f.|la|La spazzola è sul tavolo.|梳子在桌上。
+costume da bagno|泳衣|s.m.|il|Porto il costume da bagno in valigia.|我把泳衣放进行李箱。
+vestirsi|穿衣服|v.||Mi vesto in cinque minuti.|我五分钟穿好衣服。
+`,
+
+  home: `
+appartamento|公寓|s.m.|l'|Il nostro appartamento è al terzo piano.|我们的公寓在四楼。
+stanza|房间|s.f.|la|La stanza è luminosa.|房间很明亮。
+salotto|客厅|s.m.|il|In salotto c'è un grande divano.|客厅里有个大沙发。
+cucina|厨房|s.f.|la|La cucina è piccola ma funzionale.|厨房虽小但实用。
+camera da letto|卧室|s.f.|la|La camera da letto è molto tranquilla.|卧室很安静。
+balcone|阳台|s.m.|il|Facciamo colazione sul balcone.|我们在阳台上吃早餐。
+terrazza|露台|s.f.|la|Dalla terrazza si vede la città.|从露台能看到城市。
+tetto|屋顶|s.m.|il|Il tetto ha bisogno di riparazioni.|屋顶需要修缮。
+muro|墙|s.m.|il|Sul muro c'è un quadro.|墙上挂着一幅画。
+pavimento|地板|s.m.|il|Il pavimento è di legno.|地板是木头的。
+soffitto|天花板|s.m.|il|Il soffitto è molto alto.|天花板很高。
+scala|楼梯|s.f.|la|La scala è stretta.|楼梯很窄。
+ascensore|电梯|s.m.|l'|Prendiamo l'ascensore.|我们坐电梯吧。
+divano|沙发|s.m.|il|Il gatto dorme sul divano.|猫在沙发上睡觉。
+poltrona|扶手椅|s.f.|la|La poltrona è accanto alla finestra.|扶手椅在窗边。
+tappeto|地毯|s.m.|il|Il tappeto è rosso.|地毯是红色的。
+frigorifero|冰箱|s.m.|il|Il latte è nel frigorifero.|牛奶在冰箱里。
+forno|烤箱|s.m.|il|Il forno è caldo.|烤箱是热的。
+fornello|炉灶|s.m.|il|Il fornello non si accende.|炉灶打不着火。
+lavatrice|洗衣机|s.f.|la|La lavatrice è accesa.|洗衣机在运转。
+lavastoviglie|洗碗机|s.f.|la|Mettiamo i piatti nella lavastoviglie.|我们把盘子放进洗碗机。
+lavandino|水槽|s.m.|il|Il lavandino è intasato.|水槽堵了。
+rubinetto|水龙头|s.m.|il|Chiudi bene il rubinetto.|把水龙头关紧。
+piatto|盘子|s.m.|il|Questo piatto è bellissimo.|这个盘子很漂亮。
+tazza|杯子|s.f.|la|La tazza è piena di tè.|杯子里装满了茶。
+caffettiera|咖啡壶|s.f.|la|La caffettiera è sul fornello.|咖啡壶在炉子上。
+pentola|锅|s.f.|la|La pentola bolle.|锅开了。
+padella|平底锅|s.f.|la|La padella è troppo calda.|平底锅太烫了。
+scaffale|架子|s.m.|lo|Il libro è sullo scaffale.|书在架子上。
+libreria|书架；书店|s.f.|la|La libreria è piena di libri.|书架上摆满了书。
+cassetto|抽屉|s.m.|il|Le posate sono nel cassetto.|餐具在抽屉里。
+serratura|锁|s.f.|la|La serratura è bloccata.|锁卡住了。
+campanello|门铃|s.m.|il|Suonano il campanello.|有人按门铃。
+citofono|对讲机|s.m.|il|Rispondi al citofono, per favore.|请接一下对讲机。
+spazzatura|垃圾|s.f.|la|Porto giù la spazzatura.|我把垃圾拿下楼。
+scopa|扫帚|s.f.|la|La scopa è dietro la porta.|扫帚在门后。
+aspirapolvere|吸尘器|s.m.|l'|Passo l'aspirapolvere ogni sabato.|我每周六吸尘。
+ferro da stiro|熨斗|s.m.|il|Il ferro da stiro è rovente.|熨斗烫得很。
+corrente|电|s.f.|la|Non c'è corrente.|停电了。
+luce|灯；光|s.f.|la|Accendi la luce, per favore.|请开灯。
+bolletta|账单|s.f.|la|La bolletta della luce è alta.|电费账单很高。
+affitto|房租|s.m.|l'|L'affitto è troppo caro.|房租太贵了。
+cortile|院子|s.m.|il|I bambini giocano in cortile.|孩子们在院子里玩。
+garage|车库|s.m.|il|La macchina è in garage.|车在车库里。
+cantina|地窖|s.f.|la|Il vino è in cantina.|酒在地窖里。
+lampadina|灯泡|s.f.|la|La lampadina è bruciata.|灯泡烧坏了。
+presa|插座|s.f.|la|La presa non funziona.|插座没电。
+ventilatore|风扇|s.m.|il|Accendiamo il ventilatore.|我们开风扇吧。
+riscaldamento|暖气|s.m.|il|Il riscaldamento è acceso.|暖气开着。
+condizionatore|空调|s.m.|il|Il condizionatore fa troppo rumore.|空调声音太大。
+`,
+
+  school: `
+aula|教室|s.f.|l'|L'aula è piena di studenti.|教室坐满了学生。
+studente|学生|s.m.|lo|Lo studente legge ad alta voce.|学生大声朗读。
+studentessa|女学生|s.f.|la|La studentessa è molto brava.|这位女学生很优秀。
+professore|老师|s.m.|il|Il professore spiega la grammatica.|老师讲解语法。
+maestra|小学女老师|s.f.|la|La maestra è paziente.|小学老师很有耐心。
+lezione|课|s.f.|la|La lezione inizia alle nove.|课九点开始。
+compito|作业|s.m.|il|Ho finito il compito di casa.|我做完家庭作业了。
+esame|考试|s.m.|l'|L'esame è difficile.|考试很难。
+voto|分数|s.m.|il|Ho preso un bel voto.|我拿了个好分数。
+diploma|毕业证|s.m.|il|Prende il diploma quest'anno.|他今年拿毕业证。
+laurea|学位|s.f.|la|La laurea è in lettere.|学位是文学专业。
+quaderno|本子|s.m.|il|Scrivo sul quaderno.|我在本子上写。
+penna|笔|s.f.|la|Mi presti una penna?|能借我支笔吗？
+matita|铅笔|s.f.|la|Disegno con la matita.|我用铅笔画画。
+gomma|橡皮|s.f.|la|Dov'è la gomma?|橡皮在哪儿？
+righello|尺子|s.m.|il|Il righello è lungo trenta centimetri.|尺子长三十厘米。
+astuccio|文具盒|s.m.|l'|L'astuccio è aperto.|文具盒开着。
+lavagna|黑板|s.f.|la|La lavagna è pulita.|黑板擦干净了。
+banco|课桌|s.m.|il|Il libro è sul banco.|书在课桌上。
+campanella|上课铃|s.f.|la|Suona la campanella.|上课铃响了。
+intervallo|课间休息|s.m.|l'|Durante l'intervallo giochiamo.|课间休息时我们玩。
+preside|校长|s.m.|il|Il preside parla agli studenti.|校长对学生们讲话。
+segreteria|教务处|s.f.|la|La segreteria è al piano terra.|教务处在底层。
+materia|科目|s.f.|la|La matematica è la mia materia preferita.|数学是我最喜欢的科目。
+matematica|数学|s.f.|la|La matematica richiede concentrazione.|数学需要专注。
+geografia|地理|s.f.|la|Studiamo la geografia dell'Italia.|我们学习意大利地理。
+scienze|科学|s.f.|le|Le scienze sono interessanti.|科学很有意思。
+fisica|物理|s.f.|la|La fisica spiega il mondo.|物理解释世界。
+chimica|化学|s.f.|la|La chimica è affascinante.|化学很迷人。
+inglese|英语|s.m.|l'|L'inglese è utile per viaggiare.|英语旅行时很有用。
+italiano|意大利语|s.m.|l'|L'italiano è una lingua musicale.|意大利语是一门优美的语言。
+latino|拉丁语|s.m.|il|Il latino è una lingua antica.|拉丁语是一门古老的语言。
+disegno|美术；绘画|s.m.|il|Il disegno è il mio hobby.|画画是我的爱好。
+ginnastica|体育|s.f.|la|La ginnastica è in palestra.|体育课在体育馆上。
+filosofia|哲学|s.f.|la|La filosofia fa tante domande.|哲学提出很多问题。
+dizionario|词典|s.m.|il|Cerco la parola nel dizionario.|我在词典里查这个词。
+grammatica|语法|s.f.|la|La grammatica italiana è ricca.|意大利语语法很丰富。
+verbo|动词|s.m.|il|Questo verbo è irregolare.|这个动词是不规则的。
+frase|句子|s.f.|la|Scrivi una frase completa.|写一个完整的句子。
+parola|单词|s.f.|la|Questa parola è nuova per me.|这个词对我来说是新的。
+domanda|问题|s.f.|la|Ho una domanda.|我有个问题。
+risposta|回答|s.f.|la|La tua risposta è giusta.|你的回答是对的。
+errore|错误|s.m.|l'|Ho fatto un errore.|我犯了个错误。
+correzione|批改|s.f.|la|La correzione è sul quaderno.|批改在本子上。
+ripasso|复习|s.m.|il|Faccio un ripasso veloce.|我快速复习一下。
+traduzione|翻译|s.f.|la|La traduzione è perfetta.|翻译得很完美。
+ricerca|研究；检索|s.f.|la|La ricerca è finita.|研究完成了。
+pagella|成绩单|s.f.|la|La pagella è arrivata.|成绩单到了。
+frequenza|出勤|s.f.|la|La frequenza è obbligatoria.|出勤是必须的。
+ripetere|重复|v.||Puoi ripetere, per favore?|你能重复一遍吗？
+`,
+
+  work: `
+ufficio|办公室|s.m.|l'|L'ufficio apre alle nove.|办公室九点开门。
+azienda|公司|s.f.|l'|L'azienda ha cento dipendenti.|公司有一百名员工。
+capo|老板|s.m.|il|Il capo è in riunione.|老板在开会。
+collega|同事|s.m.|il|Il mio collega è simpatico.|我同事很友善。
+segretaria|女秘书|s.f.|la|La segretaria risponde al telefono.|女秘书接电话。
+riunione|会议|s.f.|la|La riunione inizia alle dieci.|会议十点开始。
+progetto|项目|s.m.|il|Il progetto è quasi finito.|项目快完成了。
+cliente|客户|s.m.|il|Il cliente è molto soddisfatto.|客户非常满意。
+contratto|合同|s.m.|il|Ho firmato il contratto.|我签了合同。
+stipendio|工资|s.m.|lo|Lo stipendio arriva il primo del mese.|工资每月一号到账。
+orario|时间表|s.m.|l'|L'orario di lavoro è flessibile.|工作时间很灵活。
+pausa|休息|s.f.|la|Facciamo una pausa caffè.|我们休息喝杯咖啡。
+computer|电脑|s.m.|il|Il computer è lento oggi.|今天电脑很慢。
+stampante|打印机|s.f.|la|La stampante non ha carta.|打印机没纸了。
+scrivania|办公桌|s.f.|la|Le pratiche sono sulla scrivania.|文件在办公桌上。
+cellulare|手机|s.m.|il|Il cellulare è spento.|手机没开机。
+posta elettronica|电子邮件|s.f.|la|Controllo la posta elettronica.|我查看电子邮件。
+curriculum|简历|s.m.|il|Ho inviato il curriculum.|我投了简历。
+colloquio|面试；谈话|s.m.|il|Il colloquio è andato bene.|面试进行得很顺利。
+assunzione|录用|s.f.|l'|L'assunzione parte da giugno.|录用从六月开始。
+licenziamento|解雇|s.m.|il|Il licenziamento è stato una sorpresa.|被解雇是个意外。
+ferie|假期|s.f.|le|Le ferie sono ad agosto.|假期在八月。
+straordinario|加班|s.m.|lo|Faccio lo straordinario stasera.|我今晚加班。
+mansione|职责|s.f.|la|La mia mansione è gestire gli ordini.|我的职责是管理订单。
+ruolo|职位|s.m.|il|Copro il ruolo di assistente.|我担任助理一职。
+carriera|职业生涯|s.f.|la|La sua carriera è in crescita.|他的事业蒸蒸日上。
+tirocinio|实习|s.m.|il|Faccio un tirocinio in azienda.|我在公司实习。
+esperienza|经验|s.f.|l'|Ho molta esperienza nel settore.|我在这个行业经验丰富。
+competenza|能力|s.f.|la|La sua competenza è riconosciuta.|他的能力得到认可。
+obiettivo|目标|s.m.|l'|L'obiettivo del mese è vendere di più.|本月的目标是多卖。
+scadenza|截止日期|s.f.|la|La scadenza è venerdì.|截止日期是周五。
+preventivo|报价|s.m.|il|Mandami un preventivo.|给我发个报价。
+fattura|发票|s.f.|la|La fattura è pronta.|发票开好了。
+bilancio|账目；平衡|s.m.|il|Il bilancio è positivo.|账目是盈余的。
+budget|预算|s.m.|il|Il budget è limitato.|预算有限。
+marketing|市场营销|s.m.|il|Il marketing è importante.|市场营销很重要。
+pubblicità|广告|s.f.|la|La pubblicità è ovunque.|广告无处不在。
+fornitore|供应商|s.m.|il|Il fornitore è affidabile.|供应商很可靠。
+magazzino|仓库|s.m.|il|Il magazzino è pieno.|仓库满了。
+spedizione|发货；快递|s.f.|la|La spedizione arriva domani.|快递明天到。
+consegna|交付；配送|s.f.|la|La consegna è gratuita.|配送免费。
+ordine|订单；秩序|s.m.|l'|Ho fatto un ordine online.|我在线下了单。
+vendita|销售|s.f.|la|La vendita è aumentata.|销售额增加了。
+acquisto|购买|s.m.|l'|L'acquisto è andato a buon fine.|购买顺利完成。
+prodotto|产品|s.m.|il|Questo prodotto è italiano.|这个产品是意大利的。
+servizio|服务|s.m.|il|Il servizio clienti è ottimo.|客户服务很好。
+qualità|质量|s.f.|la|La qualità è più importante del prezzo.|质量比价格更重要。
+successo|成功|s.m.|il|Il progetto è un successo.|项目很成功。
+fallimento|失败|s.m.|il|Il fallimento insegna molto.|失败教会人很多。
+impiegato|职员|s.m.|l'|L'impiegato lavora allo sportello.|职员在柜台工作。
+`
+});
+
+
+/* ===== data-expand-04.js ===== */
+/* ============================================================
+ * data-expand-04.js · 词库扩充（四）：旅行交通 / 自然天气 / 动物植物 / 运动娱乐
+ * ============================================================ */
+Object.assign(EXTRA_WORD_RAW, {
+  travel: `
+itinerario|行程|s.m.|l'|Abbiamo preparato l'itinerario del viaggio.|我们准备好了旅行行程。
+destinazione|目的地|s.f.|la|Qual è la prossima destinazione?|下一站目的地是哪里？
+partenza|出发|s.f.|la|La partenza è alle otto.|出发时间是八点。
+arrivo|到达|s.m.|l'|L'arrivo è previsto per sera.|预计晚上到达。
+ritardo|延误|s.m.|il|Il treno è in ritardo di venti minuti.|火车晚点二十分钟。
+coincidenza|换乘|s.f.|la|Ho perso la coincidenza.|我没赶上换乘。
+andata|去程|s.f.|l'|Ho comprato il biglietto di andata.|我买了去程票。
+ritorno|返程|s.m.|il|Il ritorno è previsto per domenica.|预计周日返程。
+cabina|客舱|s.f.|la|La cabina è piccola ma comoda.|客舱虽小但舒适。
+hostess|空乘|s.f.|l'|L'hostess ci porta da bere.|空乘给我们送饮料。
+pilota|飞行员|s.m.|il|Il pilota parla ai passeggeri.|飞行员对乘客讲话。
+decollo|起飞|s.m.|il|Il decollo è alle nove in punto.|起飞时间是九点整。
+atterraggio|降落|s.m.|l'|L'atterraggio è stato perfetto.|降落非常完美。
+sicurezza|安全|s.f.|la|La sicurezza in volo è la priorità.|飞行安全是首要任务。
+dogana|海关|s.f.|la|La dogana è veloce oggi.|今天海关很快。
+confine|边境|s.m.|il|Il confine è a dieci chilometri.|边境在十公里外。
+visto|签证|s.m.|il|Serve il visto per entrare?|入境需要签证吗？
+assicurazione|保险|s.f.|l'|Ho fatto l'assicurazione di viaggio.|我买了旅行保险。
+opuscolo|小册子|s.m.|l'|Prendo un opuscolo turistico.|我拿一份旅游小册子。
+bussola|指南针|s.f.|la|La bussola indica il nord.|指南针指向北方。
+sentiero|小路|s.m.|il|Il sentiero è ripido.|这条小路很陡。
+panorama|全景|s.m.|il|Che panorama stupendo!|多么壮丽的景色！
+belvedere|观景台|s.m.|il|Dal belvedere si vede tutto il lago.|从观景台能看到整个湖。
+attrazione|景点|s.f.|l'|Questa è l'attrazione più famosa.|这是最著名的景点。
+ostello|青年旅舍|s.m.|l'|Dormiamo in un ostello della gioventù.|我们住在青年旅舍。
+tenda|帐篷|s.f.|la|Montiamo la tenda vicino al lago.|我们在湖边搭帐篷。
+sacco a pelo|睡袋|s.m.|il|Il sacco a pelo è caldo.|睡袋很暖和。
+borraccia|水壶|s.f.|la|Riempiamo la borraccia alla fontana.|我们在喷泉边把水壶灌满。
+turismo|旅游业|s.m.|il|Il turismo porta lavoro.|旅游业带来就业。
+agenzia di viaggi|旅行社|s.f.|l'|L'agenzia di viaggi è in centro.|旅行社在市中心。
+weekend|周末|s.m.|il|Passo il weekend al mare.|我在海边过周末。
+gita|郊游|s.f.|la|Facciamo una gita in montagna.|我们去山里郊游。
+pellegrinaggio|朝圣之旅|s.m.|il|Il pellegrinaggio dura tre giorni.|朝圣之旅持续三天。
+biglietteria|售票处|s.f.|la|La biglietteria è a sinistra.|售票处在左边。
+tabellone|时刻牌|s.m.|il|Guarda il tabellone delle partenze.|看出发时刻牌。
+sciopero|罢工|s.m.|lo|Domani c'è uno sciopero dei treni.|明天火车罢工。
+benzina|汽油|s.f.|la|La benzina è aumentata.|汽油涨价了。
+pedaggio|过路费|s.m.|il|Il pedaggio dell'autostrada è caro.|高速过路费很贵。
+autostrada|高速公路|s.f.|l'|L'autostrada è scorrevole.|高速公路很通畅。
+tangenziale|环城路|s.f.|la|Prendi la tangenziale per evitare il centro.|走环城路避开市中心。
+corsia|车道|s.f.|la|Restiamo nella corsia di destra.|我们保持在右侧车道。
+patente|驾照|s.f.|la|Ho preso la patente a vent'anni.|我二十岁拿了驾照。
+multa|罚单|s.f.|la|Ho preso una multa.|我被开了张罚单。
+incidente|事故|s.m.|l'|C'è stato un incidente all'incrocio.|路口发生了车祸。
+noleggio|租车；租赁|s.m.|il|Il noleggio auto costa cinquanta euro al giorno.|租车每天五十欧。
+sosta|停留；停车|s.f.|la|La sosta è vietata qui.|这里禁止停车。
+benzinaio|加油站|s.m.|il|Chiediamo al benzinaio.|我们问问加油站的人。
+officina|修车厂|s.f.|l'|L'officina è chiusa la domenica.|修车厂周日关门。
+carro attrezzi|拖车|s.m.|il|Chiamiamo il carro attrezzi.|我们叫拖车吧。
+meta|目的地；终点|s.f.|la|La nostra meta è Positano.|我们的目的地是波西塔诺。
+`,
+
+  nature: `
+natura|大自然|s.f.|la|Amo stare a contatto con la natura.|我喜欢亲近大自然。
+albero|树|s.m.|l'|L'albero è molto alto.|这棵树很高。
+fiore|花|s.m.|il|Questo fiore profuma di limone.|这朵花有柠檬香。
+foglia|叶子|s.f.|la|Una foglia cade dall'albero.|一片叶子从树上落下。
+erba|草|s.f.|l'|L'erba è bagnata di rugiada.|草被露水打湿了。
+radice|根|s.f.|la|La radice è profonda.|根扎得很深。
+ramo|树枝|s.m.|il|Un uccello sta su quel ramo.|一只鸟停在那根树枝上。
+bosco|树林|s.m.|il|Nel bosco c'è silenzio.|树林里一片寂静。
+foresta|森林|s.f.|la|La foresta è immensa.|森林一望无际。
+prato|草地|s.m.|il|I bambini corrono sul prato.|孩子们在草地上跑。
+campo|田野|s.m.|il|Il campo è pieno di fiori gialli.|田野里开满黄花。
+collina|山丘|s.f.|la|La collina è verde.|山丘绿意盎然。
+valle|山谷|s.f.|la|La valle è molto profonda.|山谷很深。
+lago|湖泊|s.m.|il|Il lago è calmo.|湖面平静。
+isola|岛屿|s.f.|l'|L'isola è piccola e tranquilla.|这座岛小而宁静。
+spiaggia|海滩|s.f.|la|La spiaggia è piena di gente.|海滩上全是人。
+sabbia|沙子|s.f.|la|La sabbia è calda.|沙子很烫。
+roccia|岩石|s.f.|la|La roccia è scivolosa.|岩石很滑。
+pietra|石头|s.f.|la|Il ponte è fatto di pietra.|桥是石头砌的。
+terra|土地；地球|s.f.|la|La terra è fertile qui.|这里的土地很肥沃。
+deserto|沙漠|s.m.|il|Il deserto è affascinante.|沙漠很迷人。
+oasi|绿洲|s.f.|l'|L'oasi è un paradiso.|绿洲是天堂。
+cascata|瀑布|s.f.|la|La cascata è alta cento metri.|瀑布高一百米。
+vulcano|火山|s.m.|il|L'Etna è un vulcano attivo.|埃特纳是座活火山。
+terremoto|地震|s.m.|il|Il terremoto è stato forte.|地震很强烈。
+nuvola|云|s.f.|la|Quella nuvola sembra un cuore.|那朵云像颗心。
+pioggia|雨|s.f.|la|La pioggia non smette mai.|雨下个不停。
+neve|雪|s.f.|la|La neve copre le montagne.|白雪覆盖群山。
+ghiaccio|冰|s.m.|il|Il ghiaccio è pericoloso.|冰面很危险。
+vento|风|s.m.|il|Il vento soffia forte.|风刮得很大。
+tempesta|暴风雨|s.f.|la|La tempesta è arrivata.|暴风雨来了。
+tuono|雷声|s.m.|il|Ho sentito un tuono.|我听到一声雷。
+fulmine|闪电|s.m.|il|Un fulmine ha colpito l'albero.|一道闪电击中了树。
+arcobaleno|彩虹|s.m.|l'|Dopo la pioggia c'è l'arcobaleno.|雨后出现了彩虹。
+nebbia|雾|s.f.|la|C'è molta nebbia stamattina.|今早雾很大。
+alba|日出；黎明|s.f.|l'|All'alba partiamo.|我们黎明出发。
+stagione|季节|s.f.|la|Questa è la stagione migliore.|这是最好的季节。
+primavera|春天|s.f.|la|In primavera i fiori sbocciano.|春天花开了。
+estate|夏天|s.f.|l'|In estate andiamo al mare.|夏天我们去海边。
+autunno|秋天|s.m.|l'|In autunno le foglie cadono.|秋天树叶飘落。
+inverno|冬天|s.m.|l'|In inverno nevica.|冬天下雪。
+clima|气候|s.m.|il|Il clima è mite.|气候温和。
+temperatura|温度|s.f.|la|La temperatura è scesa.|气温下降了。
+grado|度|s.m.|il|Ci sono trenta gradi.|现在三十度。
+inquinamento|污染|s.m.|l'|L'inquinamento è un problema serio.|污染是个严重问题。
+ambiente|环境|s.m.|l'|Dobbiamo proteggere l'ambiente.|我们必须保护环境。
+energia|能源|s.f.|l'|L'energia solare è pulita.|太阳能是清洁能源。
+ombra|影子；阴凉处|s.f.|l'|Riposiamo all'ombra.|我们在阴凉处休息。
+aria|空气|s.f.|l'|L'aria è fresca.|空气很清新。
+onda|波浪|s.f.|l'|Le onde sono alte oggi.|今天浪很高。
+`,
+
+  animal: `
+animale|动物|s.m.|l'|Il cane è un animale fedele.|狗是忠诚的动物。
+cane|狗|s.m.|il|Il cane corre nel parco.|狗在公园里跑。
+gatto|猫|s.m.|il|Il gatto dorme tutto il giorno.|猫整天睡觉。
+cavallo|马|s.m.|il|Il cavallo corre veloce.|马跑得很快。
+mucca|奶牛|s.f.|la|La mucca dà il latte.|奶牛产奶。
+maiale|猪|s.m.|il|Il maiale è nel fango.|猪在泥里。
+pecora|绵羊|s.f.|la|La pecora è sul prato.|绵羊在草地上。
+capra|山羊|s.f.|la|La capra mangia l'erba.|山羊在吃草。
+coniglio|兔子|s.m.|il|Il coniglio ha le orecchie lunghe.|兔子耳朵长长的。
+topo|老鼠|s.m.|il|C'è un topo in cucina!|厨房里有只老鼠！
+uccello|鸟|s.m.|l'|Un uccello canta sull'albero.|一只鸟在树上唱歌。
+gallina|母鸡|s.f.|la|La gallina fa le uova.|母鸡下蛋。
+gallo|公鸡|s.m.|il|Il gallo canta all'alba.|公鸡在黎明打鸣。
+anatra|鸭子|s.f.|l'|L'anatra nuota nel lago.|鸭子在湖里游泳。
+piccione|鸽子|s.m.|il|I piccioni sono in piazza.|广场上有鸽子。
+aquila|鹰|s.f.|l'|L'aquila vola alto.|鹰飞得很高。
+gufo|猫头鹰|s.m.|il|Il gufo esce di notte.|猫头鹰夜里出来。
+pappagallo|鹦鹉|s.m.|il|Il pappagallo parla!|这只鹦鹉会说话！
+cigno|天鹅|s.m.|il|Il cigno è bianco.|天鹅是白色的。
+leone|狮子|s.m.|il|Il leone è il re degli animali.|狮子是百兽之王。
+tigre|老虎|s.f.|la|La tigre ha le strisce.|老虎身上有条纹。
+elefante|大象|s.m.|l'|L'elefante è enorme.|大象个头很大。
+orso|熊|s.m.|l'|L'orso cerca del miele.|熊在找蜂蜜。
+lupo|狼|s.m.|il|Il lupo vive nel bosco.|狼住在树林里。
+volpe|狐狸|s.f.|la|La volpe è furba.|狐狸很狡猾。
+scimmia|猴子|s.f.|la|La scimmia salta di ramo in ramo.|猴子在树枝间跳来跳去。
+serpente|蛇|s.m.|il|Il serpente striscia nell'erba.|蛇在草丛里爬行。
+rana|青蛙|s.f.|la|La rana salta nello stagno.|青蛙跳进池塘。
+tartaruga|乌龟|s.f.|la|La tartaruga cammina lentamente.|乌龟走得很慢。
+ape|蜜蜂|s.f.|l'|L'ape fa il miele.|蜜蜂酿蜜。
+farfalla|蝴蝶|s.f.|la|La farfalla è colorata.|蝴蝶五颜六色。
+formica|蚂蚁|s.f.|la|La formica porta una briciola.|蚂蚁搬着一粒面包屑。
+ragno|蜘蛛|s.m.|il|C'è un ragno sul muro.|墙上有一只蜘蛛。
+mosca|苍蝇|s.f.|la|Una mosca vola in cucina.|一只苍蝇在厨房飞。
+zanzara|蚊子|s.f.|la|Una zanzara mi ha punto.|蚊子叮了我。
+verme|虫子|s.m.|il|Il verme esce dalla terra.|虫子从土里钻出来。
+pianta|植物|s.f.|la|Annaffio le piante ogni mattina.|我每天早上浇花。
+seme|种子|s.m.|il|Il seme germoglia.|种子发芽了。
+siepe|树篱|s.f.|la|La siepe separa i due giardini.|树篱隔开两个花园。
+fattoria|农场|s.f.|la|Nella fattoria ci sono molti animali.|农场里有很多动物。
+zoo|动物园|s.m.|lo|I bambini amano lo zoo.|孩子们喜欢动物园。
+gabbia|笼子|s.f.|la|La gabbia è aperta.|笼子开着。
+cucciolo|幼崽|s.m.|il|Il cucciolo dorme nella cesta.|小狗崽在篮子里睡觉。
+pelo|毛|s.m.|il|Il pelo del gatto è morbido.|猫的毛很软。
+piuma|羽毛|s.f.|la|Una piuma cade lentamente.|一根羽毛慢慢飘落。
+ala|翅膀|s.f.|l'|L'ala dell'uccello è rotta.|鸟的翅膀受伤了。
+coda|尾巴|s.f.|la|Il cane muove la coda.|狗摇着尾巴。
+becco|鸟喙|s.m.|il|Il pappagallo ha il becco forte.|鹦鹉的喙很硬。
+zampa|爪子|s.f.|la|La zampa del gatto è morbida.|猫的爪子软软的。
+verso|叫声|s.m.|il|Riconosco il verso del gufo.|我认得猫头鹰的叫声。
+`,
+
+  sports: `
+sport|运动|s.m.|lo|Lo sport fa bene alla salute.|运动有益健康。
+calcio|足球|s.m.|il|In Italia tutti amano il calcio.|在意大利人人都爱足球。
+pallone|足球；大球|s.m.|il|Il pallone è rotondo.|球是圆的。
+palla|小球|s.f.|la|Passami la palla!|把球传给我！
+giocatore|球员|s.m.|il|Quel giocatore è fortissimo.|那名球员非常强。
+squadra|队伍|s.f.|la|La mia squadra ha vinto.|我的队伍赢了。
+allenatore|教练|s.m.|l'|L'allenatore grida dalla panchina.|教练在场边大喊。
+arbitro|裁判|s.m.|l'|L'arbitro fischia il fallo.|裁判吹罚犯规。
+partita|比赛|s.f.|la|La partita inizia alle sei.|比赛六点开始。
+campionato|联赛|s.m.|il|Il campionato finisce in maggio.|联赛五月结束。
+gol|进球|s.m.|il|Che bel gol!|多漂亮的进球！
+tifo|助威|s.m.|il|C'è molto tifo allo stadio.|体育场里助威声很响。
+tifoso|球迷|s.m.|il|Mio fratello è un tifoso sfegatato.|我哥哥是个铁杆球迷。
+stadio|体育场|s.m.|lo|Lo stadio è pieno.|体育场坐满了。
+palestra|健身房|s.f.|la|Vado in palestra tre volte a settimana.|我每周去三次健身房。
+nuoto|游泳|s.m.|il|Il nuoto è un ottimo sport.|游泳是很好的运动。
+piscina|泳池|s.f.|la|La piscina è all'aperto.|泳池是露天的。
+corsa|跑步|s.f.|la|Faccio una corsa al mattino.|我早上跑步。
+maratona|马拉松|s.f.|la|Ha finito la maratona in tre ore.|他三小时跑完马拉松。
+ciclismo|自行车运动|s.m.|il|Il ciclismo è popolare in Italia.|自行车运动在意大利很受欢迎。
+tennis|网球|s.m.|il|Giochiamo a tennis nel pomeriggio.|我们下午打网球。
+racchetta|球拍|s.f.|la|La racchetta è nuova.|球拍是新的。
+pallacanestro|篮球|s.f.|la|La pallacanestro è uno sport di squadra.|篮球是一项团队运动。
+pallavolo|排球|s.f.|la|La pallavolo si gioca in sei.|排球每队六人。
+baseball|棒球|s.m.|il|Il baseball è poco diffuso qui.|棒球在这里不太流行。
+sci|滑雪板|s.m.|gli|Gli sci sono sul portapacchi.|滑雪板在车顶架上。
+pattinaggio|滑冰|s.m.|il|Il pattinaggio sul ghiaccio è elegante.|滑冰很优雅。
+danza|舞蹈|s.f.|la|La danza è una forma d'arte.|舞蹈是一种艺术形式。
+yoga|瑜伽|s.m.|lo|Lo yoga mi rilassa.|瑜伽让我放松。
+atletica|田径|s.f.|l'|L'atletica è la regina degli sport.|田径是运动之母。
+boxe|拳击|s.f.|la|La boxe richiede forza e velocità.|拳击需要力量和速度。
+lotta|摔跤|s.f.|la|La lotta è uno sport antico.|摔跤是一项古老的运动。
+scherma|击剑|s.f.|la|La scherma è una disciplina elegante.|击剑是一项优雅的运动。
+vela|帆船|s.f.|la|La vela è il mio sport preferito.|帆船是我最喜欢的运动。
+canoa|独木舟|s.f.|la|Remiamo con la canoa sul lago.|我们在湖上划独木舟。
+arrampicata|攀岩|s.f.|l'|L'arrampicata richiede concentrazione.|攀岩需要专注。
+trekking|徒步|s.m.|il|Facciamo trekking nelle Dolomiti.|我们在多洛米蒂徒步。
+vittoria|胜利|s.f.|la|La vittoria è meritata.|这场胜利是应得的。
+sconfitta|失败|s.f.|la|Dopo la sconfitta si riparte.|失败之后重新出发。
+pareggio|平局|s.m.|il|Il pareggio è deludente.|平局令人失望。
+medaglia|奖牌|s.f.|la|Ha vinto una medaglia d'oro.|他赢得了一枚金牌。
+campione|冠军|s.m.|il|È il campione del mondo.|他是世界冠军。
+record|纪录|s.m.|il|Ha battuto il record.|他打破了纪录。
+allenamento|训练|s.m.|l'|L'allenamento inizia alle cinque.|训练五点开始。
+forza|力量|s.f.|la|Ci vuole forza per vincere.|要赢需要力量。
+velocità|速度|s.f.|la|La velocità è il tuo punto forte.|速度是你的强项。
+resistenza|耐力|s.f.|la|La maratona richiede resistenza.|马拉松需要耐力。
+fair play|公平竞赛|s.m.|il|Il fair play è importante nello sport.|公平竞赛在运动中很重要。
+regola|规则|s.f.|la|Conosci le regole del gioco?|你了解比赛规则吗？
+divertimento|乐趣|s.m.|il|Lo sport è soprattutto divertimento.|运动最重要的是乐趣。
+`
+});
+
+
+/* ===== data-expand-05.js ===== */
+/* ============================================================
+ * data-expand-05.js · 词库扩充（五）：数码科技 / 时间日期 / 数量方位
+ * ============================================================ */
+Object.assign(EXTRA_WORD_RAW, {
+  tech: `
+tecnologia|科技|s.f.|la|La tecnologia cambia la vita.|科技改变生活。
+portatile|笔记本电脑|s.m.|il|Il portatile è nella borsa.|笔记本电脑在包里。
+tablet|平板电脑|s.m.|il|Leggo il giornale sul tablet.|我在平板上看报纸。
+smartphone|智能手机|s.m.|lo|Lo smartphone è scarico.|智能手机没电了。
+schermo|屏幕|s.m.|lo|Lo schermo è rotto.|屏幕碎了。
+tastiera|键盘|s.f.|la|La tastiera è in italiano.|键盘是意语布局的。
+mouse|鼠标|s.m.|il|Il mouse non funziona.|鼠标不好使。
+scanner|扫描仪|s.m.|lo|Lo scanner è lento.|扫描仪很慢。
+Internet|互联网|s.f.||Internet è lento oggi.|今天网速很慢。
+rete|网络|s.f.|la|La rete Wi-Fi non è disponibile.|Wi-Fi 网络不可用。
+sito|网站|s.m.|il|Questo sito è molto utile.|这个网站很有用。
+pagina|页面|s.f.|la|La pagina non si apre.|页面打不开。
+collegamento|链接|s.m.|il|Clicca sul collegamento.|点击链接。
+password|密码|s.f.|la|Ho dimenticato la password.|我忘了密码。
+account|账号|s.m.|l'|Ho creato un account nuovo.|我注册了个新账号。
+utente|用户|s.m.|l'|L'utente deve accedere.|用户需要登录。
+messaggio|消息|s.m.|il|Ti ho mandato un messaggio.|我给你发了条消息。
+chat|聊天|s.f.|la|La chat è piena di messaggi.|聊天里全是消息。
+video|视频|s.m.|il|Guardo un video in italiano.|我看一个意大利语视频。
+foto|照片|s.f.|la|Questa foto è bellissima.|这张照片很美。
+fotocamera|摄像头|s.f.|la|La fotocamera del telefono è ottima.|手机摄像头很棒。
+cuffie|耳机|s.f.|le|Le cuffie non hanno batteria.|耳机没电了。
+altoparlante|音箱|s.m.|l'|L'altoparlante è troppo forte.|音箱声音太大。
+caricabatterie|充电器|s.m.|il|Mi presti il caricabatterie?|能借我充电器吗？
+batteria|电池|s.f.|la|La batteria è quasi vuota.|电池快没电了。
+cavo|数据线|s.m.|il|Il cavo è troppo corto.|数据线太短了。
+adattatore|转换器|s.m.|l'|Serve un adattatore per la presa.|插座需要转换器。
+app|应用|s.f.|l'|Questa app insegna le parole.|这个 App 教单词。
+aggiornamento|更新|s.m.|l'|L'aggiornamento richiede dieci minuti.|更新需要十分钟。
+download|下载|s.m.|il|Il download è finito.|下载完成了。
+upload|上传|s.m.|l'|L'upload è in corso.|正在上传。
+file|文件|s.m.|il|Il file è troppo grande.|文件太大了。
+cartella|文件夹|s.f.|la|Salva il file nella cartella.|把文件保存到文件夹里。
+cloud|云端|s.m.|il|Salvo le foto nel cloud.|我把照片存在云端。
+social|社交网络|s.m.|i|I social occupano troppo tempo.|社交网络占太多时间。
+selfie|自拍|s.m.|il|Facciamo un selfie!|我们自拍一张！
+emoji|表情符号|s.f.|l'|Mi ha mandato un'emoji carina.|他给我发了个可爱的表情。
+notifica|通知|s.f.|la|Ricevo una notifica ogni minuto.|我每分钟都收到通知。
+suoneria|铃声|s.f.|la|La suoneria è troppo alta.|铃声太大。
+modalità aereo|飞行模式|s.f.|la|Attivo la modalità aereo.|我打开飞行模式。
+virus|病毒|s.m.|il|Il computer ha un virus.|电脑中病毒了。
+hacker|黑客|s.m.|l'|L'hacker ha rubato i dati.|黑客盗走了数据。
+privacy|隐私|s.f.|la|La privacy è importante.|隐私很重要。
+dati|数据|s.m.|i|I miei dati sono al sicuro.|我的数据很安全。
+intelligenza artificiale|人工智能|s.f.|l'|L'intelligenza artificiale aiuta a studiare.|人工智能帮助学习。
+robot|机器人|s.m.|il|Il robot serve ai tavoli.|机器人在桌边服务。
+algoritmo|算法|s.m.|l'|L'algoritmo sceglie i contenuti.|算法挑选内容。
+codice|代码|s.m.|il|Ho scritto il codice del programma.|我写了程序代码。
+programmatore|程序员|s.m.|il|Il programmatore lavora da casa.|程序员在家工作。
+digitale|数字的|agg.||La mia agenda è digitale.|我的日程本是电子的。
+`,
+
+  time: `
+tempo|时间|s.m.|il|Non ho tempo oggi.|我今天没时间。
+ora|小时；钟点|s.f.|l'|Che ora è?|现在几点？
+minuto|分钟|s.m.|il|Aspetta un minuto.|等一下。
+secondo|秒|s.m.|il|Arrivo tra un secondo.|我马上就到。
+lunedì|星期一|s.m.|il|Lunedì ricomincio lo studio.|周一我重新开始学习。
+martedì|星期二|s.m.|il|Martedì ho lezione.|周二我有课。
+mercoledì|星期三|s.m.|il|Mercoledì è il mio giorno libero.|周三是我的休息日。
+giovedì|星期四|s.m.|il|Giovedì andiamo in palestra.|周四我们去健身房。
+venerdì|星期五|s.m.|il|Venerdì sera usciamo.|周五晚上我们出去玩。
+sabato|星期六|s.m.|il|Sabato facciamo la spesa.|周六我们去采购。
+domenica|星期日|s.f.|la|Domenica riposo.|周日我休息。
+settimana|星期；周|s.f.|la|La settimana passa in fretta.|一周过得很快。
+mese|月份|s.m.|il|Questo mese lavoro molto.|这个月我工作很多。
+anno|年|s.m.|l'|L'anno prossimo vado in Italia.|明年我去意大利。
+oggi|今天|avv.||Oggi fa bel tempo.|今天天气很好。
+domani|明天|avv.||Domani parto per Roma.|明天我出发去罗马。
+ieri|昨天|avv.||Ieri ho visto un film.|昨天我看了一部电影。
+dopodomani|后天|avv.||Dopodomani è il tuo compleanno.|后天是你的生日。
+stamattina|今天早上|avv.||Stamattina mi sono svegliato presto.|今天早上我起得很早。
+stasera|今天晚上|avv.||Stasera ceno fuori.|今晚我在外面吃饭。
+stanotte|昨晚；今晚|avv.||Stanotte ho dormito poco.|昨晚我没怎么睡。
+adesso|现在（此刻）|avv.||Adesso abito a Milano.|我现在住在米兰。
+subito|立刻|avv.||Arrivo subito!|我马上来！
+presto|早；快|avv.||Domani mi sveglio presto.|明天我早起。
+tardi|晚；迟|avv.||Non è troppo tardi per imparare.|学习永远不嫌晚。
+sempre|总是|avv.||Canto sempre sotto la doccia.|我总是在淋浴时唱歌。
+mai|从不|avv.||Non bevo mai caffè di sera.|我晚上从不喝咖啡。
+spesso|经常|avv.||Spesso mangiamo insieme.|我们经常一起吃饭。
+qualche volta|有时|avv.||Qualche volta vado al mercato.|有时我去集市。
+raramente|很少|avv.||Raramente guardo la TV.|我很少看电视。
+già|已经|avv.||Ho già finito il compito.|我已经做完作业了。
+ancora|还；再|avv.||Sei ancora in ufficio?|你还在办公室吗？
+appena|刚刚|avv.||Sono appena arrivato.|我刚到。
+mentre|当……的时候|cong.||Mentre studio, ascolto musica.|我学习的时候听音乐。
+durante|在……期间|prep.||Durante la lezione non uso il telefono.|上课期间我不用手机。
+dopo|之后|avv.||Dopo cena faccio una passeggiata.|晚饭后我散步。
+prima|之前|avv.||Prima di uscire chiudo le finestre.|出门前我关上窗户。
+poi|然后|avv.||Prima caffè, poi lavoro.|先喝咖啡，再工作。
+infine|最后|avv.||Infine, grazie a tutti!|最后，谢谢大家！
+futuro|未来|s.m.|il|Il futuro non è scritto.|未来尚未写定。
+passato|过去|s.m.|il|Il passato insegna.|过去给人教训。
+presente|当下；现在时|s.m.|il|Vivo il presente.|我活在当下。
+calendario|日历|s.m.|il|Segno la data sul calendario.|我把日期记在日历上。
+epoca|时代|s.f.|l'|Questo è un edificio di un'altra epoca.|这是一座另一个时代的建筑。
+secolo|世纪|s.m.|il|Nel secolo scorso c'era meno traffico.|上世纪车没这么多。
+decennio|十年|s.m.|il|In un decennio la città è cambiata.|十年间城市变了样。
+anticipo|提前|s.m.|l'|Arriviamo in anticipo.|我们提前到。
+puntuale|准时的|agg.||Il treno è puntuale.|火车很准时。
+feriale|工作日的|agg.||Domenica non è un giorno feriale.|周日不是工作日。
+festivo|节日的|agg.||Oggi è un giorno festivo.|今天是节假日。
+`,
+
+  number: `
+uno|一|num.||Uno, due, tre... via!|一、二、三……开始！
+due|二|num.||Vorrei due biglietti.|我要两张票。
+tre|三|num.||Ho tre sorelle.|我有三个姐妹。
+quattro|四|num.||Il tavolo è per quattro persone.|这张桌子坐四个人。
+cinque|五|num.||Torna fra cinque minuti.|五分钟后回来。
+sei|六|num.||Sono le sei di sera.|现在是晚上六点。
+sette|七|num.||La settimana ha sette giorni.|一周有七天。
+otto|八|num.||Il negozio apre alle otto.|商店八点开门。
+nove|九|num.||Il treno parte alle nove.|火车九点出发。
+dieci|十|num.||Conto fino a dieci.|我数到十。
+undici|十一|num.||Siamo in undici in classe.|我们班有十一个人。
+dodici|十二|num.||Un anno ha dodici mesi.|一年有十二个月。
+tredici|十三|num.||Tredici è il mio numero fortunato.|十三是我的幸运数字。
+quattordici|十四|num.||Il museo chiude alle quattordici.|博物馆十四点关门。
+quindici|十五|num.||Aspetta quindici minuti.|等十五分钟。
+sedici|十六|num.||Ho sedici anni.|我十六岁。
+diciassette|十七|num.||Diciassette è un numero primo.|十七是质数。
+diciotto|十八|num.||Il concerto inizia alle diciotto.|音乐会十八点开始。
+diciannove|十九|num.||Diciannove euro, per favore.|请付十九欧。
+venti|二十|num.||Venti minuti a piedi.|步行二十分钟。
+trenta|三十|num.||Aprile ha trenta giorni.|四月有三十天。
+quaranta|四十|num.||Ci sono quaranta studenti.|有四十个学生。
+cinquanta|五十|num.||Il biglietto costa cinquanta euro.|票五十欧。
+sessanta|六十|num.||Un'ora ha sessanta minuti.|一小时有六十分钟。
+settanta|七十|num.||Mio nonno ha settant'anni.|我爷爷七十岁。
+ottanta|八十|num.||Ottanta è il punteggio massimo.|八十是最高分。
+novanta|九十|num.||L'angolo è di novanta gradi.|角度是九十度。
+cento|一百|num.||Cento euro sono troppi.|一百欧太多了。
+mille|一千|num.||Grazie mille!|万分感谢！
+numero|数字；号码|s.m.|il|Il mio numero è occupato.|我的号码占线。
+metà|一半|s.f.|la|Ne voglio solo metà.|我只要一半。
+quanto|多少|avv.||Quanto costa?|多少钱？
+tutto|全部|pron.||Ho fatto tutto io.|全是我做的。
+niente|什么都没有|pron.||Non ho niente in tasca.|我口袋里什么都没有。
+più|更多|avv.||Ne voglio un po' di più.|我还想多要一点。
+meno|更少|avv.||Oggi c'è meno gente.|今天人少一些。
+molto|很；很多|avv.||Ti ringrazio molto.|非常感谢你。
+poco|很少|avv.||Dormo poco ma bene.|我睡得少但睡得好。
+abbastanza|足够|avv.||È abbastanza lontano.|挺远的。
+troppo|太多|avv.||Questa pizza è troppo piccola.|这份披萨太小了。
+sinistra|左边|s.f.|la|Gira a sinistra.|向左转。
+destra|右边|s.f.|la|La farmacia è a destra.|药店在右边。
+davanti|前面|avv.||Ti aspetto davanti alla stazione.|我在车站前面等你。
+dietro|后面|avv.||Il parco è qui dietro.|公园就在后面。
+sopra|上面|avv.||Il gatto è sopra il tavolo.|猫在桌子上面。
+sotto|下面|avv.||Le scarpe sono sotto il letto.|鞋在床底下。
+dentro|里面|avv.||Il regalo è dentro la scatola.|礼物在盒子里。
+fuori|外面|avv.||Giochiamo fuori.|我们在外面玩。
+lontano|远|avv.||Abiti lontano da qui?|你住得离这儿远吗？
+accanto|旁边|avv.||Il bagno è accanto alla camera.|浴室在卧室旁边。
+`
+});
+
+
+/* ===== data-extra.js ===== */
+/* ============================================================
+ * data-extra.js · 赠品内容：开口短语 60 句 + 动词变位库
+ * ============================================================ */
+
+/* ---------- 开口短语：6 大场景 × 10 句，行格式 it|zh ---------- */
+const PHRASE_SCENE_META = [
+  { key: 'greeting',  title: '日常寒暄', it: 'Saluti',        icon: 'heart'  },
+  { key: 'caffe',     title: '点餐咖啡', it: 'Al bar',        icon: 'flame'  },
+  { key: 'strada',    title: '问路交通', it: 'In giro',       icon: 'target' },
+  { key: 'shopping',  title: '购物砍价', it: 'A fare spese',  icon: 'star'   },
+  { key: 'emergency', title: '应急求助', it: 'Emergenza',     icon: 'shield' },
+  { key: 'smalltalk', title: '闲聊赞美', it: 'Due chiacchiere', icon: 'mic'  }
+];
+
+const PHRASE_RAW = {
+  greeting: `
+Buongiorno! Come sta?|早上好！您好吗？（对长辈或陌生人）
+Ciao! Come stai?|嗨！你怎么样？
+Piacere di conoscerti!|很高兴认识你！
+Io mi chiamo Tao, e tu?|我叫涛，你呢？
+Come va? Tutto bene?|最近怎么样？一切都好吗？
+Non c'è male, grazie!|还不错，谢谢！
+A presto! Ci vediamo!|回头见！再见！
+Buona giornata!|祝你有美好的一天！
+Scusa il ritardo!|抱歉我迟到了！
+A domani mattina!|明天早上见！
+`,
+  caffe: `
+Un caffè, per favore.|请给我一杯咖啡。
+Vorrei un cappuccino e un cornetto.|我想要一杯卡布奇诺和一个牛角包。
+Che cosa mi consiglia?|您推荐什么？
+Per me una pizza margherita.|我要一份玛格丽特披萨。
+Senza formaggio, per favore.|请不要放奶酪。
+Sono allergico alle noci.|我对坚果过敏。
+Il conto, per favore!|请结账！
+Posso pagare con la carta?|我可以刷卡吗？
+Era tutto buonissimo!|一切都太好吃了！
+Un altro caffè, grazie.|再来一杯咖啡，谢谢。
+`,
+  strada: `
+Scusi, dov'è la stazione?|打扰一下，车站在哪里？
+Come posso arrivare al Colosseo?|我怎么去斗兽场？
+È lontano da qui?|离这里远吗？
+Vada sempre dritto!|您一直往前走！
+Giri a destra al semaforo.|在红绿灯处右转。
+È vicino, cinque minuti a piedi.|很近，走五分钟就到。
+Quale autobus va in centro?|哪路公交车去市中心？
+A che ora parte il prossimo treno?|下一班火车几点出发？
+Vorrei un biglietto per Firenze.|我想买一张去佛罗伦萨的票。
+Mi sono perso, può aiutarmi?|我迷路了，您能帮帮我吗？
+`,
+  shopping: `
+Quanto costa questo?|这个多少钱？
+È troppo caro!|太贵了！
+Mi può fare uno sconto?|能给我打个折吗？
+Avete una taglia più grande?|你们有大一点的尺码吗？
+Posso provarlo?|我可以试穿一下吗？
+Che colori ci sono?|有哪些颜色？
+Lo prendo!|我要了！
+Posso pagare in contanti?|我可以付现金吗？
+Mi può fare lo scontrino?|能给我小票吗？
+Torno più tardi, grazie.|我晚点再来，谢谢。
+`,
+  emergency: `
+Aiuto! Chiamate la polizia!|救命！快叫警察！
+Ho perso il passaporto.|我丢了护照。
+Mi hanno rubato il portafoglio.|我的钱包被偷了。
+Ho bisogno di un medico.|我需要看医生。
+Chiamate un'ambulanza, per favore!|请叫救护车！
+Non mi sento bene.|我不舒服。
+Dov'è la farmacia più vicina?|最近的药店在哪里？
+Ho bisogno di aiuto.|我需要帮助。
+Il mio telefono non funziona.|我的手机不能用了。
+Può parlare più lentamente?|您能说慢一点吗？
+`,
+  smalltalk: `
+Che bella giornata!|天气真好！
+Di dove sei?|你是哪里人？
+Sono cinese, di Pechino.|我是中国人，来自北京。
+Che bello! Mi piace molto!|真好看！我很喜欢！
+Parli molto bene italiano!|你意大利语说得真好！
+Grazie, sto ancora imparando.|谢谢，我还在学。
+Ti piace la cucina italiana?|你喜欢意大利菜吗？
+Che bel cane! Come si chiama?|多可爱的狗！它叫什么名字？
+Buon fine settimana!|周末愉快！
+In bocca al lupo!|祝你好运！
+`
+};
+
+/* ---------- 人称代词 ---------- */
+const PRONOUNS = [
+  { it: 'io',      zh: '我' },
+  { it: 'tu',      zh: '你' },
+  { it: 'lui/lei', zh: '他/她' },
+  { it: 'noi',     zh: '我们' },
+  { it: 'voi',     zh: '你们' },
+  { it: 'loro',    zh: '他们' }
+];
+
+/* ---------- 动词变位库：现在时 6 人称 + 过去分词 + 助动词 ---------- */
+const VERBS = [
+  { id: 'parlare',  zh: '说',     aux: 'avere',  pp: 'parlato',  pres: ['parlo', 'parli', 'parla', 'parliamo', 'parlate', 'parlano'] },
+  { id: 'mangiare', zh: '吃',     aux: 'avere',  pp: 'mangiato', pres: ['mangio', 'mangi', 'mangia', 'mangiamo', 'mangiate', 'mangiano'] },
+  { id: 'guardare', zh: '看',     aux: 'avere',  pp: 'guardato', pres: ['guardo', 'guardi', 'guarda', 'guardiamo', 'guardate', 'guardano'] },
+  { id: 'lavorare', zh: '工作',   aux: 'avere',  pp: 'lavorato', pres: ['lavoro', 'lavori', 'lavora', 'lavoriamo', 'lavorate', 'lavorano'] },
+  { id: 'comprare', zh: '买',     aux: 'avere',  pp: 'comprato', pres: ['compro', 'compri', 'compra', 'compriamo', 'comprate', 'comprano'] },
+  { id: 'pagare',   zh: '付款',   aux: 'avere',  pp: 'pagato',   pres: ['pago', 'paghi', 'paga', 'paghiamo', 'pagate', 'pagano'] },
+  { id: 'iniziare', zh: '开始',   aux: 'avere',  pp: 'iniziato', pres: ['inizio', 'inizi', 'inizia', 'iniziamo', 'iniziate', 'iniziano'] },
+  { id: 'credere',  zh: '相信',   aux: 'avere',  pp: 'creduto',  pres: ['credo', 'credi', 'crede', 'crediamo', 'credete', 'credono'] },
+  { id: 'prendere', zh: '拿',     aux: 'avere',  pp: 'preso',    pres: ['prendo', 'prendi', 'prende', 'prendiamo', 'prendete', 'prendono'] },
+  { id: 'scrivere', zh: '写',     aux: 'avere',  pp: 'scritto',  pres: ['scrivo', 'scrivi', 'scrive', 'scriviamo', 'scrivete', 'scrivono'] },
+  { id: 'leggere',  zh: '读',     aux: 'avere',  pp: 'letto',    pres: ['leggo', 'leggi', 'legge', 'leggiamo', 'leggete', 'leggono'] },
+  { id: 'dormire',  zh: '睡觉',   aux: 'avere',  pp: 'dormito',  pres: ['dormo', 'dormi', 'dorme', 'dormiamo', 'dormite', 'dormono'] },
+  { id: 'finire',   zh: '结束',   aux: 'avere',  pp: 'finito',   pres: ['finisco', 'finisci', 'finisce', 'finiamo', 'finite', 'finiscono'] },
+  { id: 'capire',   zh: '明白',   aux: 'avere',  pp: 'capito',   pres: ['capisco', 'capisci', 'capisce', 'capiamo', 'capite', 'capiscono'] },
+  { id: 'essere',   zh: '是',     aux: 'essere', pp: 'stato',    pres: ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'] },
+  { id: 'avere',    zh: '有',     aux: 'avere',  pp: 'avuto',    pres: ['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'] },
+  { id: 'fare',     zh: '做',     aux: 'avere',  pp: 'fatto',    pres: ['faccio', 'fai', 'fa', 'facciamo', 'fate', 'fanno'] },
+  { id: 'andare',   zh: '去',     aux: 'essere', pp: 'andato',   pres: ['vado', 'vai', 'va', 'andiamo', 'andate', 'vanno'] },
+  { id: 'stare',    zh: '待；处于', aux: 'essere', pp: 'stato',  pres: ['sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'] },
+  { id: 'venire',   zh: '来',     aux: 'essere', pp: 'venuto',   pres: ['vengo', 'vieni', 'viene', 'veniamo', 'venite', 'vengono'] },
+  { id: 'dire',     zh: '说',     aux: 'avere',  pp: 'detto',    pres: ['dico', 'dici', 'dice', 'diciamo', 'dite', 'dicono'] },
+  { id: 'potere',   zh: '能够',   aux: 'avere',  pp: 'potuto',   pres: ['posso', 'puoi', 'può', 'possiamo', 'potete', 'possono'] },
+  { id: 'volere',   zh: '想要',   aux: 'avere',  pp: 'voluto',   pres: ['voglio', 'vuoi', 'vuole', 'vogliamo', 'volete', 'vogliono'] },
+  { id: 'dovere',   zh: '必须',   aux: 'avere',  pp: 'dovuto',   pres: ['devo', 'devi', 'deve', 'dobbiamo', 'dovete', 'devono'] },
+  { id: 'sapere',   zh: '知道',   aux: 'avere',  pp: 'saputo',   pres: ['so', 'sai', 'sa', 'sappiamo', 'sapete', 'sanno'] },
+  { id: 'uscire',   zh: '出去',   aux: 'essere', pp: 'uscito',   pres: ['esco', 'esci', 'esce', 'usciamo', 'uscite', 'escono'] },
+  { id: 'vedere',   zh: '看见',   aux: 'avere',  pp: 'visto',    pres: ['vedo', 'vedi', 'vede', 'vediamo', 'vedete', 'vedono'] },
+  { id: 'scegliere', zh: '选择',  aux: 'avere',  pp: 'scelto',   pres: ['scelgo', 'scegli', 'sceglie', 'scegliamo', 'scegliete', 'scelgono'] }
+];
+
+
 /* ===== app-data.js ===== */
 /* ============================================================
  * PAROLA! 意语词靶射击场 · 数据层
- * 5 大主题 / 84 个精选意大利语词条 / 5 个关卡
+ * 20 大主题 / 1000 个高频词 / 20 主题关 + 3 个动词变位关
+ * 赠：开口短语 60 句
  * ============================================================ */
 
+const cardBg = (glow, a, b, c) => `radial-gradient(120px 100px at 86% 14%, ${glow}, transparent 70%), linear-gradient(155deg, ${a} 0%, ${b} 55%, ${c} 100%)`;
+
 const CATEGORIES = {
-  daily:   { key: 'daily',   title: '罗马清晨', it: 'Vita quotidiana', level: 1, color: '#D95B43', bg: 'linear-gradient(145deg,#F3B86B,#E2604A)' },
-  food:    { key: 'food',    title: '集市飘香', it: 'Al mercato',      level: 2, color: '#4F7D5A', bg: 'linear-gradient(145deg,#7FA56E,#2F5B45)' },
-  city:    { key: 'city',    title: '漫步古城', it: 'A spasso per Roma', level: 3, color: '#B85B3E', bg: 'linear-gradient(145deg,#D9815C,#8B3730)' },
-  mood:    { key: 'mood',    title: '心情广场', it: 'Di che umore sei?', level: 4, color: '#63558F', bg: 'linear-gradient(145deg,#8876B8,#3E356B)' },
-  holiday: { key: 'holiday', title: '罗马假日', it: 'Vacanza romana',  level: 5, color: '#1E4E5F', bg: 'linear-gradient(145deg,#2E7485,#0E2B3B)' }
+  daily:   { key: 'daily',   title: '罗马清晨', it: 'Vita quotidiana',  level: 1,  color: '#D95B43', bg: cardBg('rgba(255,236,190,.55)', '#F3B86B', '#E5734D', '#B84637') },
+  food:    { key: 'food',    title: '集市飘香', it: 'Al mercato',       level: 2,  color: '#4F7D5A', bg: cardBg('rgba(246,226,164,.46)', '#7FA56E', '#44775A', '#274C3C') },
+  city:    { key: 'city',    title: '漫步古城', it: 'A spasso per Roma', level: 3, color: '#B85B3E', bg: cardBg('rgba(255,210,170,.44)', '#D9815C', '#A24B3A', '#6E2C2B') },
+  mood:    { key: 'mood',    title: '心情广场', it: 'Di che umore sei?', level: 4, color: '#63558F', bg: cardBg('rgba(214,198,255,.46)', '#8876B8', '#53488A', '#2E2855') },
+  holiday: { key: 'holiday', title: '罗马假日', it: 'Vacanza romana',   level: 5,  color: '#1E4E5F', bg: cardBg('rgba(126,214,230,.42)', '#2E7485', '#164656', '#0A2231') },
+  verbs:   { key: 'verbs',   title: '高频动词', it: 'Officina dei verbi', level: 6, color: '#B34A3A', bg: cardBg('rgba(255,214,190,.42)', '#C9624E', '#943C30', '#4E1F1C') },
+  adj:     { key: 'adj',     title: '常用形容词', it: 'Galleria di aggettivi', level: 7, color: '#B07F2E', bg: cardBg('rgba(255,236,180,.46)', '#C99A3F', '#8F6524', '#4F3613') },
+  family:  { key: 'family',  title: '家庭亲友', it: 'Salotto di famiglia', level: 8, color: '#A85C4C', bg: cardBg('rgba(255,214,196,.42)', '#B9705E', '#8A4A3F', '#4D2520') },
+  body:    { key: 'body',    title: '身体与健康', it: 'La salute',       level: 9,  color: '#3F7E6E', bg: cardBg('rgba(196,240,228,.42)', '#5C9E8A', '#2F6B5C', '#163A32') },
+  clothes: { key: 'clothes', title: '服饰穿搭', it: 'Camerino di moda', level: 10, color: '#7E5570', bg: cardBg('rgba(240,210,235,.38)', '#9A6B8A', '#6B4560', '#3A2334') },
+  home:    { key: 'home',    title: '居家物品', it: 'Casa dolce casa',  level: 11, color: '#7C843C', bg: cardBg('rgba(236,240,190,.42)', '#9AA053', '#64702F', '#333C14') },
+  school:  { key: 'school',  title: '校园学习', it: 'In classe',        level: 12, color: '#3F66A0', bg: cardBg('rgba(198,220,255,.42)', '#5B7FB5', '#334F80', '#1B2B4A') },
+  work:    { key: 'work',    title: '职场办公', it: "All'ufficio",      level: 13, color: '#456075', bg: cardBg('rgba(206,224,240,.40)', '#61788C', '#3B5063', '#1E2B37') },
+  travel:  { key: 'travel',  title: '旅行交通', it: 'In partenza',      level: 14, color: '#32819A', bg: cardBg('rgba(190,236,248,.42)', '#4E9BB0', '#2A6478', '#123240') },
+  nature:  { key: 'nature',  title: '自然天气', it: 'Madre natura',     level: 15, color: '#3E7543', bg: cardBg('rgba(210,244,196,.42)', '#5F9160', '#2F5E3A', '#16301D') },
+  animal:  { key: 'animal',  title: '动物植物', it: 'Zoo e giardino',   level: 16, color: '#B37236', bg: cardBg('rgba(255,228,190,.42)', '#C98A4B', '#8E5A26', '#4A2C10') },
+  sports:  { key: 'sports',  title: '运动娱乐', it: 'In campo',         level: 17, color: '#BE5434', bg: cardBg('rgba(255,212,190,.42)', '#D06A45', '#9A3F28', '#4F1F12') },
+  tech:    { key: 'tech',    title: '数码科技', it: 'Vita digitale',    level: 18, color: '#2E6C88', bg: cardBg('rgba(190,236,250,.42)', '#4F8EA8', '#2A5B74', '#102A3A') },
+  time:    { key: 'time',    title: '时间日期', it: 'Calendario',       level: 19, color: '#B08A3E', bg: cardBg('rgba(255,238,190,.46)', '#C7A25A', '#946F2C', '#4A3412') },
+  number:  { key: 'number',  title: '数量方位', it: 'Numeri e direzioni', level: 20, color: '#A3564C', bg: cardBg('rgba(255,210,196,.42)', '#B56A5C', '#83423A', '#421D1A') }
 };
 
-const LEVELS = [
-  {
-    id: 1, cat: 'daily', title: '罗马清晨', it: 'Prima mattina', numeral: 'I',
-    desc: '从问候到居家，学会一天开口就能用的基础词。',
-    tips: '4 个飞靶慢速漂浮，适合第一次上场。',
-    qCount: 10, time: 60, speed: 0.72, stars: [800, 1800, 2800]
-  },
-  {
-    id: 2, cat: 'food', title: '集市飘香', it: 'Al mercato', numeral: 'II',
-    desc: '面包、咖啡、冰淇淋——在热闹集市里射中美味。',
-    tips: '食物词变多，注意别把 dolce 和 gelato 看混。',
-    qCount: 10, time: 60, speed: 0.88, stars: [800, 1900, 2900]
-  },
-  {
-    id: 3, cat: 'city', title: '漫步古城', it: 'A spasso per Roma', numeral: 'III',
-    desc: '街道、广场与车站，把城市地标装进脑袋。',
-    tips: '飞靶开始加速，55 秒内完成 10 题。',
-    qCount: 10, time: 55, speed: 1.02, stars: [900, 2000, 3000]
-  },
-  {
-    id: 4, cat: 'mood', title: '心情广场', it: 'Di che umore sei?', numeral: 'IV',
-    desc: '形容词和动词登场，别让情绪词从准星里溜走。',
-    tips: '词性更丰富，先看清中文提示再开火。',
-    qCount: 10, time: 55, speed: 1.16, stars: [900, 2100, 3100]
-  },
-  {
-    id: 5, cat: 'holiday', title: '罗马假日', it: 'Vacanza romana', numeral: 'V',
-    desc: '20 词综合词海，限时高压，向三星神枪手发起冲击。',
-    tips: '12 题综合大乱斗，速度最快，奖励也最高。',
-    qCount: 12, time: 55, speed: 1.3, stars: [1200, 2600, 4000]
-  }
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII'];
+
+/* ---------------- 20 个主题关 ---------------- */
+const THEME_CONFIG = [
+  { cat: 'daily',   title: '罗马清晨', it: 'Prima mattina',     desc: '从问候到居家，学会一天开口就能用的基础词。', tips: '4 个飞靶慢速漂浮，适合第一次上场。', qCount: 10, time: 60, speed: 0.72, stars: [800, 1800, 2800] },
+  { cat: 'food',    title: '集市飘香', it: 'Al mercato',        desc: '面包、咖啡、冰淇淋——在热闹集市里射中美味。', tips: '食物词变多，注意别把 dolce 和 gelato 看混。', qCount: 10, time: 60, speed: 0.88, stars: [800, 1900, 2900] },
+  { cat: 'city',    title: '漫步古城', it: 'A spasso per Roma', desc: '街道、广场与车站，把城市地标装进脑袋。', tips: '飞靶开始加速，55 秒内完成 10 题。', qCount: 10, time: 55, speed: 1.02, stars: [900, 2000, 3000] },
+  { cat: 'mood',    title: '心情广场', it: 'Di che umore sei?', desc: '形容词和动词登场，别让情绪词从准星里溜走。', tips: '词性更丰富，先看清中文提示再开火。', qCount: 10, time: 55, speed: 1.16, stars: [900, 2100, 3100] },
+  { cat: 'holiday', title: '罗马假日', it: 'Vacanza romana',    desc: '节日、旅行与祝福，50 词综合词海。', tips: '12 题综合大乱斗，速度更快，奖励也更高。', qCount: 12, time: 55, speed: 1.30, stars: [1200, 2600, 4000] },
+  { cat: 'verbs',   title: '动词工坊', it: 'Officina dei verbi', desc: '50 个高频动词，先认清词形，再杀去变位关。', tips: '动词多了起来，注意别把 -are 和 -ere 看反。', qCount: 10, time: 55, speed: 1.05, stars: [1000, 2000, 3200] },
+  { cat: 'adj',     title: '形容画廊', it: 'Galleria di aggettivi', desc: '大小高矮、冷热难易，用形容词给世界上色。', tips: '形容词没有冠词，看到中文形容词直接找意语原形。', qCount: 10, time: 55, speed: 1.08, stars: [1000, 2000, 3200] },
+  { cat: 'family',  title: '亲友客厅', it: 'Salotto di famiglia', desc: '从父母子女到称呼礼节，把家人朋友一网打尽。', tips: '亲属称谓容易混，认清 fratello 和 sorella。', qCount: 10, time: 55, speed: 1.10, stars: [1000, 2100, 3300] },
+  { cat: 'body',    title: '健康诊所', it: 'In ambulatorio',    desc: '身体部位、常见症状与看诊用语，出国不慌。', tips: '注意 mal di testa 这类固定说法。', qCount: 10, time: 52, speed: 1.14, stars: [1000, 2100, 3300] },
+  { cat: 'clothes', title: '时尚衣橱', it: 'Guardaroba alla moda', desc: '衣服鞋帽、面料配饰，米兰街头必备词。', tips: 'pantaloni、occhiali 常以复数出现，别被绕晕。', qCount: 10, time: 52, speed: 1.16, stars: [1050, 2100, 3300] },
+  { cat: 'home',    title: '温馨小窝', it: 'Casa dolce casa',   desc: '家具家电、房间结构，把家搬到意语里。', tips: 'forno 与 fornello 只差几个字母，看清再射。', qCount: 10, time: 52, speed: 1.18, stars: [1050, 2200, 3400] },
+  { cat: 'school',  title: '课堂时光', it: 'In classe',         desc: '教室文具、科目考试，学习场景词全收集。', tips: '学科名也是意大利语单词，顺便记住。', qCount: 10, time: 50, speed: 1.20, stars: [1050, 2200, 3400] },
+  { cat: 'work',    title: '职场意语', it: "All'ufficio",       desc: '会议合同、报价发票，办公室生存词汇。', tips: '速度继续提升，先稳命中再拼连击。', qCount: 10, time: 50, speed: 1.22, stars: [1100, 2200, 3400] },
+  { cat: 'travel',  title: '站台出发', it: 'In partenza',       desc: '列车航班、护照行李、路上标识一次认全。', tips: '注意 partenza（出发）和 arrivo（到达）别看反。', qCount: 10, time: 50, speed: 1.24, stars: [1100, 2300, 3500] },
+  { cat: 'nature',  title: '自然漫步', it: 'Madre natura',      desc: '花草树木、风雨四季，自然景物全接触。', tips: '天气词与季节词一起记，效率翻倍。', qCount: 10, time: 50, speed: 1.26, stars: [1100, 2300, 3500] },
+  { cat: 'animal',  title: '动物乐园', it: 'Zoo e giardino',    desc: '飞禽走兽、昆虫植物，动物园一网打尽。', tips: 'pelo 是毛、piuma 是羽毛，别选错。', qCount: 10, time: 48, speed: 1.28, stars: [1100, 2300, 3500] },
+  { cat: 'sports',  title: '运动赛场', it: 'In campo',          desc: '球类田径、胜负奖牌，运动词汇活力开射。', tips: '48 秒 10 题，速度已经很快，专注准星。', qCount: 10, time: 48, speed: 1.30, stars: [1150, 2400, 3600] },
+  { cat: 'tech',    title: '数字生活', it: 'Vita digitale',     desc: '手机电脑、网络应用，数码时代关键词。', tips: '外来词多，发音接近英语，但别被拼写骗了。', qCount: 10, time: 48, speed: 1.32, stars: [1150, 2400, 3600] },
+  { cat: 'time',    title: '时间日历', it: 'Calendario',        desc: '星期月份、从早到晚，时间表达全掌握。', tips: '星期名首字母小写，lunedì 重音在末尾。', qCount: 10, time: 48, speed: 1.34, stars: [1150, 2400, 3600] },
+  { cat: 'number',  title: '数字方位', it: 'Numeri e direzioni', desc: '数字数到千、方位上下左右，终极主题大关。', tips: '12 题 48 秒冲击三星，善用连击倍率翻盘。', qCount: 12, time: 48, speed: 1.38, stars: [1400, 2800, 4200] }
 ];
+
+/* ---------------- 3 个动词变位关（赠送特训） ---------------- */
+const CONJ_CONFIG = [
+  { id: 21, conjTense: 'pres', title: '现在时初阶', it: 'Presente regolare',   desc: '规则动词的现在时变位：-are / -ere / -ire 三族一次练透。', tips: '看清人称和动词原形，别被同动词的其他变位晃了眼。', qCount: 10, time: 60, speed: 1.00, stars: [1000, 2000, 3200], bg: CATEGORIES.verbs.bg, free: true, verbs: ['parlare', 'mangiare', 'guardare', 'lavorare', 'comprare', 'pagare', 'iniziare', 'credere', 'prendere', 'scrivere', 'leggere', 'dormire', 'finire', 'capire'] },
+  { id: 22, conjTense: 'pres', title: '不规则现在时', it: 'Presente irregolare', desc: 'essere、avere、andare、fare……高频不规则动词一次打穿。', tips: 'so、ho、vado、voglio 这些短词最容易被小看，眼睛盯紧。', qCount: 10, time: 55, speed: 1.12, stars: [1000, 2100, 3300], bg: CATEGORIES.mood.bg, free: false, verbs: ['essere', 'avere', 'fare', 'andare', 'stare', 'venire', 'dire', 'potere', 'volere', 'dovere', 'sapere', 'uscire', 'vedere', 'scegliere'] },
+  { id: 23, conjTense: 'pass', title: '近过去时', it: 'Passato prossimo', desc: '助动词 + 过去分词：说清昨天做了什么，就靠这一关。', tips: '先看主语选助动词：essere 还是 avere？再找对分词。', qCount: 10, time: 55, speed: 1.14, stars: [1000, 2100, 3300], bg: CATEGORIES.travel.bg, free: false, verbs: ['parlare', 'mangiare', 'credere', 'dormire', 'finire', 'vedere', 'prendere', 'scrivere', 'leggere', 'fare', 'dire', 'essere', 'andare', 'venire', 'uscire'] }
+];
+
+const LEVELS = [
+  ...THEME_CONFIG.map((cfg, i) => ({
+    id: i + 1, type: 'theme', cat: cfg.cat, title: cfg.title, it: cfg.it, numeral: ROMAN[i],
+    desc: cfg.desc, tips: cfg.tips, qCount: cfg.qCount, time: cfg.time, speed: cfg.speed, stars: cfg.stars
+  })),
+  ...CONJ_CONFIG.map((cfg) => ({
+    id: cfg.id, type: 'conj', conjTense: cfg.conjTense, cat: 'verbs', title: cfg.title, it: cfg.it, numeral: ROMAN[cfg.id - 1],
+    desc: cfg.desc, tips: cfg.tips, qCount: cfg.qCount, time: cfg.time, speed: cfg.speed, stars: cfg.stars,
+    bg: cfg.bg, free: !!cfg.free, gift: true, verbs: cfg.verbs
+  }))
+];
+const THEME_LEVELS = LEVELS.filter((l) => l.type === 'theme');
+const CONJ_LEVELS = LEVELS.filter((l) => l.type === 'conj');
 
 const RANKS = [
   { min: 0,    name: '罗马新兵',   it: 'Recluta',      icon: 'target' },
-  { min: 180,  name: '广场学徒',   it: 'Apprendista',  icon: 'flame' },
-  { min: 520,  name: '词海射手',   it: 'Tiratore',     icon: 'bolt' },
-  { min: 1050, name: '斗兽场神枪', it: 'Cecchino',     icon: 'star' },
-  { min: 1800, name: '意语大师',   it: 'Maestro',      icon: 'trophy' }
+  { min: 500,  name: '广场学徒',   it: 'Apprendista',  icon: 'flame' },
+  { min: 1600, name: '词海射手',   it: 'Tiratore',     icon: 'bolt' },
+  { min: 3800, name: '斗兽场神枪', it: 'Cecchino',     icon: 'star' },
+  { min: 8000, name: '意语大师',   it: 'Maestro',      icon: 'trophy' }
 ];
 
 const BADGES = [
-  { id: 'first',   name: '首战告捷', icon: 'play',   desc: '完成第一局射击', test: (p, s) => p.sessions.length >= 1 },
-  { id: 'sniper',  name: '弹无虚发', icon: 'target', desc: '单局正确率达到 90%', test: (p, s) => p.sessions.some(x => x.accuracy >= 0.9 && x.total >= 8) },
-  { id: 'combo',   name: '连击达人', icon: 'flame',  desc: '最高连击达到 8', test: (p, s) => p.bestCombo >= 8 },
-  { id: 'three',   name: '三星猎手', icon: 'star',   desc: '任意关卡拿到三星', test: (p, s) => Object.values(p.levelBests).some(x => x.stars >= 3) },
-  { id: 'clean',   name: '错词克星', icon: 'shield', desc: '答对 10 题且错词本清空', test: (p, s) => p.totalAnswered >= 10 && p.wrong.length === 0 },
-  { id: 'master',  name: '全图制霸', icon: 'trophy', desc: '五关全部至少一星通关', test: (p, s) => LEVELS.every(l => (p.levelBests[l.id]?.stars || 0) >= 1) }
+  { id: 'first',   name: '首战告捷', icon: 'play',   desc: '完成第一局射击', test: (p) => p.sessions.length >= 1 },
+  { id: 'sniper',  name: '弹无虚发', icon: 'target', desc: '单局正确率达到 90%', test: (p) => p.sessions.some((x) => x.accuracy >= 0.9 && x.total >= 8) },
+  { id: 'combo',   name: '连击达人', icon: 'flame',  desc: '最高连击达到 8', test: (p) => p.bestCombo >= 8 },
+  { id: 'three',   name: '三星猎手', icon: 'star',   desc: '任意关卡拿到三星', test: (p) => Object.values(p.levelBests).some((x) => x.stars >= 3) },
+  { id: 'clean',   name: '错词克星', icon: 'shield', desc: '答对 10 题且错词本清空', test: (p) => p.totalAnswered >= 10 && p.wrong.length === 0 },
+  { id: 'verbi',   name: '变位枪手', icon: 'bolt',   desc: '任意变位关拿到一星', test: (p) => CONJ_LEVELS.some((l) => (p.levelBests[l.id]?.stars || 0) >= 1) },
+  { id: 'voce',    name: '开口达人', icon: 'mic',    desc: '跟读 5 句不同开口短语', test: (p) => (p.phrasesHeard || []).length >= 5 },
+  { id: 'parole',  name: '百题猎手', icon: 'book',   desc: '累计答对 100 题', test: (p) => p.totalCorrect >= 100 },
+  { id: 'master',  name: '全图制霸', icon: 'trophy', desc: '20 个主题关全部至少一星通关', test: (p) => THEME_LEVELS.every((l) => (p.levelBests[l.id]?.stars || 0) >= 1) }
 ];
 
-const WORDS = [
+/* ---------------- 原有 84 个精选中坚词 ---------------- */
+const BASE_WORDS = [
   /* ---------- 01 罗马清晨 · 日常基础 ---------- */
   { id: 'ciao', cat: 'daily', it: 'ciao', zh: '你好', pos: 'inter.', ex: 'Ciao, come stai?', exZh: '你好，你怎么样？' },
   { id: 'grazie', cat: 'daily', it: 'grazie', zh: '谢谢', pos: 'inter.', ex: 'Grazie mille per l\'aiuto!', exZh: '非常感谢你的帮助！' },
@@ -2122,8 +3373,60 @@ const WORDS = [
   { id: 'tornare', cat: 'holiday', it: 'tornare', zh: '返回', pos: 'v.', ex: 'Voglio tornare a Roma l\'anno prossimo.', exZh: '我想明年再回罗马。' }
 ];
 
+/* ---------------- 解析紧凑词库行 ---------------- */
+function slugId(str) {
+  return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+}
+
+const WORDS = [];
+const USED_IDS = Object.create(null);
+Object.keys(CATEGORIES).forEach((catKey) => {
+  const push = (w) => {
+    let id = w.id;
+    if (USED_IDS[id]) id = id + '_' + catKey;
+    USED_IDS[id] = true;
+    WORDS.push({ ...w, id });
+  };
+  BASE_WORDS.filter((w) => w.cat === catKey).forEach((w) => push(w));
+  const raw = (typeof EXTRA_WORD_RAW !== 'undefined' && EXTRA_WORD_RAW[catKey]) || '';
+  raw.split('\n').forEach((line) => {
+    const s = line.trim();
+    if (!s) return;
+    const parts = s.split('|').map((x) => x.trim());
+    const it = parts[0], zh = parts[1], pos = parts[2] || '', art = parts[3] || '', ex = parts[4] || '', exZh = parts[5] || '';
+    if (!it || !zh) return;
+    const w = { id: slugId(it), cat: catKey, it, zh, pos, ex, exZh };
+    if (art) w.art = art;
+    push(w);
+  });
+});
+
 const WORD_MAP = {};
 WORDS.forEach((w, i) => { w.index = i; WORD_MAP[w.id] = w; });
+
+/* ---------------- 解析开口短语 ---------------- */
+const PHRASES = [];
+PHRASE_SCENE_META.forEach((scene) => {
+  const raw = PHRASE_RAW[scene.key] || '';
+  raw.split('\n').forEach((line) => {
+    const s = line.trim();
+    if (!s) return;
+    const i = s.indexOf('|');
+    if (i < 0) return;
+    PHRASES.push({
+      id: 'ph' + String(PHRASES.length + 1).padStart(2, '0'),
+      scene: scene.key,
+      it: s.slice(0, i).trim(),
+      zh: s.slice(i + 1).trim()
+    });
+  });
+});
+const PHRASE_MAP = {};
+PHRASES.forEach((p) => { PHRASE_MAP[p.id] = p; });
+
+/* ---------------- 动词变位库索引 ---------------- */
+const VERB_MAP = {};
+if (typeof VERBS !== 'undefined') VERBS.forEach((v) => { VERB_MAP[v.id] = v; });
 
 
 /* ===== app-core.js ===== */
@@ -2178,7 +3481,7 @@ const STORAGE_KEY = 'parola_progress_v1';
 const SETTINGS_KEY = 'parola_settings_v1';
 
 function defaultProgress() {
-  return { xp: 0, levelBests: {}, wordStats: {}, wrong: [], sessions: [], totalAnswered: 0, totalCorrect: 0, bestCombo: 0, totalSeconds: 0 };
+  return { xp: 0, levelBests: {}, wordStats: {}, wrong: [], sessions: [], totalAnswered: 0, totalCorrect: 0, bestCombo: 0, totalSeconds: 0, phrasesHeard: [] };
 }
 function loadProgress() {
   const base = defaultProgress();
@@ -2195,7 +3498,10 @@ function loadProgress() {
       totalAnswered: Number.isFinite(+p.totalAnswered) ? +p.totalAnswered : 0,
       totalCorrect: Number.isFinite(+p.totalCorrect) ? +p.totalCorrect : 0,
       bestCombo: Number.isFinite(+p.bestCombo) ? +p.bestCombo : 0,
-      totalSeconds: Number.isFinite(+p.totalSeconds) ? +p.totalSeconds : 0
+      totalSeconds: Number.isFinite(+p.totalSeconds) ? +p.totalSeconds : 0,
+      phrasesHeard: Array.isArray(p.phrasesHeard)
+        ? Array.from(new Set(p.phrasesHeard.filter((id) => typeof PHRASE_MAP !== 'undefined' && PHRASE_MAP[id])))
+        : []
     };
   } catch (e) { return base; }
 }
@@ -2238,7 +3544,7 @@ const simState = {
 let progress = loadProgress();
 progress = normalizeWrongbook(progress);
 
-const pageTitles = { home: 'PAROLA!', game: '词靶射击', vocab: '词库', stats: '战绩', profile: '我的', word: '单词卡片', login: '登录' };
+const pageTitles = { home: 'PAROLA!', game: '词靶射击', vocab: '词库', phrases: '开口短语', stats: '战绩', profile: '我的', word: '单词卡片', login: '登录' };
 const TAB_PAGES = ['home', 'vocab', 'stats', 'profile'];
 let pageHistory = ['home'];
 let currentPage = 'home';
@@ -2250,6 +3556,7 @@ const ui = {
   vocabFilter: 'all',
   vocabQuery: '',
   openCats: { daily: true },
+  openScenes: { greeting: true },
   todayWordIndex: dayOfYear() % WORDS.length,
   lastWordId: 'mela',
   loginLoading: false
@@ -2303,9 +3610,17 @@ function getCategory(key) { return CATEGORIES[key]; }
 
 function isLevelUnlocked(levelId) {
   if (simState.role === 'challenger') return true;
-  if (levelId <= 1) return true;
-  const prev = progress.levelBests[levelId - 1];
+  const lv = getLevel(levelId);
+  if (!lv) return false;
+  if (lv.free) return true;
+  if (lv.id <= 1) return true;
+  const prevId = lv.prevId || (lv.type === 'conj' ? lv.id - 1 : lv.id - 1);
+  const prev = progress.levelBests[prevId];
   return !!(prev && prev.stars >= 1);
+}
+function prevLevelOf(lv) {
+  if (!lv) return null;
+  return getLevel(lv.prevId || lv.id - 1);
 }
 function getRecommendedLevel() {
   for (const lv of LEVELS) {
@@ -2479,6 +3794,13 @@ function shuttleNavigate(pageId) {
     openWordFromShuttle();
     return;
   }
+  if (pageId === 'phrases') {
+    closeModal(false);
+    if (typeof game !== 'undefined' && game.active) destroyGameRuntime(true);
+    addLog('控制台穿梭 → 开口短语', 'nav');
+    navigateTo('phrases');
+    return;
+  }
   if (TAB_PAGES.includes(pageId)) {
     if (currentPage === 'game' && typeof game !== 'undefined' && game.active) destroyGameRuntime(true);
     closeModal(false);
@@ -2548,7 +3870,7 @@ function setRole(role, source = 'ui') {
   syncConsole();
   if (changed) {
     addLog('切换玩家角色：' + ROLE_NAMES[role] + (role === 'challenger' ? '（全部关卡解锁）' : '（按顺序解锁）'), 'system');
-    showToast(role === 'challenger' ? '挑战者模式：五关全部解锁' : '学员模式：按顺序闯关');
+    showToast(role === 'challenger' ? '挑战者模式：全部 23 关解锁' : '学员模式：按顺序闯关');
     renderHome();
     if (currentPage === 'stats') renderStats();
     renderProfile();
@@ -3102,8 +4424,73 @@ function buildQuestions(level, pool) {
 function rebuildRemainingQuestions() {
   if (!game.active || game.phase !== 'playing' || !game.questions.length) return;
   for (let i = game.qIndex + 1; i < game.questions.length; i++) {
-    game.questions[i] = makeQuestion(game.questions[i].word, i, game.pool);
+    const q = game.questions[i];
+    if (q.type === 'conj') game.questions[i] = makeConjQuestion(q.verb, q.person, q.tense);
+    else game.questions[i] = makeQuestion(q.word, i, game.pool);
   }
+}
+
+/* ---------------- 动词变位出题（赠送特训关） ---------------- */
+const AUX_AVERE = ['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'];
+const AUX_ESSERE = ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'];
+
+function conjForm(v, tense, p) {
+  if (tense === 'pass') {
+    if (v.aux === 'essere') {
+      const pp = /o$/.test(v.pp) ? v.pp.slice(0, -1) + (p <= 2 ? 'o' : 'i') : v.pp;
+      return AUX_ESSERE[p] + ' ' + pp;
+    }
+    return AUX_AVERE[p] + ' ' + v.pp;
+  }
+  return v.pres[p];
+}
+function makeConjQuestion(verb, person, tense) {
+  const form = conjForm(verb, tense, person);
+  const mk = (f) => ({ id: verb.id + '#' + f, it: f, zh: f, verbId: verb.id });
+  const correct = mk(form);
+  const others = [];
+  for (let q = 0; q < 6; q++) {
+    if (q === person) continue;
+    const f = conjForm(verb, tense, q);
+    if (f !== form && !others.some((o) => o.it === f)) others.push(mk(f));
+  }
+  const distractors = shuffle(others).slice(0, 3);
+  return {
+    type: 'conj', verb, person, tense,
+    dir: 'conj',
+    tenseName: tense === 'pass' ? '近过去时' : '现在时',
+    word: correct,
+    options: shuffle([correct, ...distractors])
+  };
+}
+function buildConjQuestions(level) {
+  const verbs = (level.verbs || []).map((id) => VERB_MAP[id]).filter(Boolean);
+  const combos = [];
+  verbs.forEach((v) => { for (let p = 0; p < 6; p++) combos.push({ v, p }); });
+  const chosen = [];
+  const usedPairs = new Set();
+  const pool = shuffle(combos);
+  // 先保证动词尽量不连续重复：按动词洗牌后轮流抽人称
+  const byVerb = shuffle(verbs);
+  const usedForms = new Set();
+  for (let guard = 0; guard < 400 && chosen.length < Math.min(level.qCount, 60); guard++) {
+    const v = byVerb[chosen.length % byVerb.length];
+    const p = randInt(0, 5);
+    const form = conjForm(v, level.conjTense, p);
+    const key = v.id + '#' + form;
+    if (usedPairs.has(key) || usedForms.has(v.id + '#' + form)) continue;
+    usedPairs.add(key);
+    chosen.push({ v, p });
+  }
+  for (const c of pool) {
+    if (chosen.length >= Math.min(level.qCount, pool.length)) break;
+    const form = conjForm(c.v, level.conjTense, c.p);
+    const key = c.v.id + '#' + form;
+    if (usedPairs.has(key)) continue;
+    usedPairs.add(key);
+    chosen.push(c);
+  }
+  return chosen.slice(0, level.qCount).map(({ v, p }) => makeConjQuestion(v, p, level.conjTense));
 }
 
 /* ---------------- 开局 / 清理 ---------------- */
@@ -3117,9 +4504,9 @@ function startGame(levelId, source = 'ui') {
   const lv = getLevel(levelId);
   if (!lv) return false;
   if (!isLevelUnlocked(lv.id)) {
-    const prev = getLevel(lv.id - 1);
-    showToast(prev ? '先完成第 ' + prev.id + ' 关，或切换「挑战者」解锁' : '本关尚未解锁');
-    addLog('第 ' + lv.id + ' 关尚未解锁（需先通关第 ' + (lv.id - 1) + ' 关）', 'game');
+    const prev = prevLevelOf(lv);
+    showToast(prev ? '先完成第 ' + prev.id + ' 关「' + prev.title + '」，或切换「挑战者」解锁' : '本关尚未解锁');
+    addLog('第 ' + lv.id + ' 关尚未解锁（需先通关第 ' + (prev ? prev.id : lv.id - 1) + ' 关）', 'game');
     return false;
   }
   closeModal(false);
@@ -3149,7 +4536,7 @@ function initGame(lv) {
   game.paused = false;
   game.level = lv;
   game.pool = pool;
-  game.questions = buildQuestions(lv, pool);
+  game.questions = lv.type === 'conj' ? buildConjQuestions(lv) : buildQuestions(lv, pool);
   game.qIndex = 0;
   game.score = 0;
   game.combo = 0;
@@ -3267,14 +4654,23 @@ function renderPrompt(q) {
   dirEl.textContent = q.dir === 'zh-it' ? '中文 → 意大利语' : '意大利语 → 中文';
   dirEl.classList.toggle('reverse', q.dir === 'it-zh');
   countEl.textContent = '第 ' + (game.qIndex + 1) + ' / ' + game.questions.length + ' 题';
-  if (q.dir === 'zh-it') {
-    textEl.textContent = q.word.zh;
-    textEl.classList.remove('is-it');
-    hintEl.textContent = '击中对应的意大利语单词';
-  } else {
-    textEl.textContent = q.word.it;
+  if (q.type === 'conj') {
+    dirEl.textContent = '动词变位 · ' + q.tenseName;
+    dirEl.classList.add('conj');
+    textEl.textContent = q.verb.id;
     textEl.classList.add('is-it');
-    hintEl.textContent = '击中对应的中文释义';
+    hintEl.textContent = (q.verb.zh ? q.verb.zh + ' · ' : '') + '选出人称 ' + PRONOUNS[q.person].it + '（' + PRONOUNS[q.person].zh + '）的正确变位';
+  } else {
+    dirEl.classList.remove('conj');
+    if (q.dir === 'zh-it') {
+      textEl.textContent = q.word.zh;
+      textEl.classList.remove('is-it');
+      hintEl.textContent = '击中对应的意大利语单词';
+    } else {
+      textEl.textContent = q.word.it;
+      textEl.classList.add('is-it');
+      hintEl.textContent = '击中对应的中文释义';
+    }
   }
   card.classList.remove('swap');
   void card.offsetWidth;
@@ -3306,14 +4702,15 @@ function spawnTargets(q) {
   const frag = document.createDocumentFragment();
 
   q.options.forEach((word, i) => {
-    const label = q.dir === 'zh-it' ? word.it : word.zh;
+    const isConj = q.type === 'conj';
+    const label = isConj ? word.it : (q.dir === 'zh-it' ? word.it : word.zh);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'target';
     btn.dataset.idx = String(i);
     btn.setAttribute('aria-label', '飞靶 ' + (i + 1) + '：' + label);
     btn.style.setProperty('--t-accent', accents[i % accents.length]);
-    btn.innerHTML = `<span class="target-inner" style="--enter-delay:${(i * 0.045).toFixed(3)}s"><span class="target-ring"></span><span class="target-word${q.dir === 'it-zh' ? ' zh' : ''}">${esc(label)}</span></span>`;
+    btn.innerHTML = `<span class="target-inner" style="--enter-delay:${(i * 0.045).toFixed(3)}s"><span class="target-ring"></span><span class="target-word${q.dir === 'it-zh' ? ' zh' : ''}${isConj ? ' conj' : ''}">${esc(label)}</span></span>`;
     frag.appendChild(btn);
     raw.push({ btn, word, i });
   });
@@ -3555,6 +4952,7 @@ function shootTarget(t) {
   fireCannonAt(px, py);
   game.locked = true;
   const isCorrect = t.word.id === q.word.id;
+  const conjInfo = q.type === 'conj' ? { verb: q.verb.id, zh: q.verb.zh, person: q.person, form: q.word.it } : null;
   AudioEngine.sfxShoot(true);
 
   if (isCorrect) {
@@ -3570,7 +4968,7 @@ function shootTarget(t) {
     t.alive = false;
     t.el.classList.add('hit');
     game.targets.forEach((o) => { if (o !== t) o.el.classList.add('frozen'); });
-    game.events.push({ wordId: q.word.id, correct: true });
+    game.events.push({ wordId: q.word.id, correct: true, conj: conjInfo });
     spawnBurst(px, py, true);
     spawnScorePop(px, py - 8, '+' + gain);
     const praise = mult >= 5 ? 'Perfetto! 连击 ×' + mult : (mult >= 2 ? 'Bravissimo! 连击 ×' + mult : 'Bravo! 命中！');
@@ -3593,10 +4991,13 @@ function shootTarget(t) {
       if (o === correctT) { o.el.style.pointerEvents = 'none'; o.el.classList.add('correct-reveal'); }
       else o.el.classList.add('frozen');
     });
-    game.events.push({ wordId: q.word.id, correct: false });
+    game.events.push({ wordId: q.word.id, correct: false, conj: conjInfo });
     spawnBurst(px, py, false);
     spawnScorePop(px, py - 8, 'Ops!', 'pop-miss');
-    showFeedback('wrong', `Ops! 正确答案是 <b>${esc(fullIt(q.word))}</b> · ${esc(q.word.zh)}`);
+    const reveal = q.type === 'conj'
+      ? `正确答案是 <b>${esc(q.verb.id)} → ${esc(q.word.it)}</b> · ${esc(PRONOUNS[q.person].it)}（${esc(q.verb.zh)}）`
+      : `正确答案是 <b>${esc(fullIt(q.word))}</b> · ${esc(q.word.zh)}`;
+    showFeedback('wrong', 'Ops! ' + reveal);
     AudioEngine.sfxWrong();
     renderHearts(true);
     updateHud();
@@ -3740,6 +5141,8 @@ function finishGame(reason) {
   };
 
   for (const ev of game.events) {
+    // 变位题的 id 形如 parlare#parlo，不计入 1000 词的错词本与单词统计
+    if (!WORD_MAP[ev.wordId]) continue;
     const st = progress.wordStats[ev.wordId] || (progress.wordStats[ev.wordId] = { seen: 0, correct: 0, wrong: 0 });
     st.seen++;
     const wi = progress.wrong.indexOf(ev.wordId);
@@ -3765,9 +5168,18 @@ function finishGame(reason) {
   saveProgress();
 
   const wrongWords = [];
+  const wrongConj = [];
   const seenW = new Set();
+  const seenC = new Set();
   game.events.forEach((ev) => {
-    if (!ev.correct && !seenW.has(ev.wordId)) { seenW.add(ev.wordId); wrongWords.push(WORD_MAP[ev.wordId]); }
+    if (ev.correct) return;
+    if (ev.conj) {
+      const key = ev.conj.verb + '#' + ev.conj.form;
+      if (!seenC.has(key)) { seenC.add(key); wrongConj.push(ev.conj); }
+    } else if (!seenW.has(ev.wordId) && WORD_MAP[ev.wordId]) {
+      seenW.add(ev.wordId);
+      wrongWords.push(WORD_MAP[ev.wordId]);
+    }
   });
   const nextLevel = getNextLevel(lv.id);
   const finalReason = (reason === 'dead' && answeredAll && stars >= 1) ? 'complete' : reason;
@@ -3776,7 +5188,7 @@ function finishGame(reason) {
     score: finalScore, baseScore: game.score, timeBonus, heartBonus,
     accuracy, stars, newBest, firstClear, xpGain, xpTotal: progress.xp,
     correct: game.correct, wrong: game.wrong, total: totalQ, answered: game.answered,
-    bestCombo: game.bestCombo, wrongWords, remaining: game.remaining,
+    bestCombo: game.bestCombo, wrongWords, wrongConj, remaining: game.remaining,
     nextLevel, nextUnlocked: !!(nextLevel && stars >= 1 && isLevelUnlocked(nextLevel.id))
   };
   game.result = result;
@@ -3804,8 +5216,15 @@ function openResultModal(r) {
     kicker = 'QUASI FATTO'; title = '差一点点！'; sub = '题目答完了，但分数还没到一星线，再稳一局。';
   }
   const starsHtml = [0, 1, 2].map((i) => `<span class="result-star${i < r.stars ? ' on' : ''}"><svg class="ic"><use href="#i-star"/></svg></span>`).join('');
-  const wrongHtml = r.wrongWords.length
-    ? `<div class="result-wrong"><h4><svg class="ic"><use href="#i-target"/></svg>这局要复习的词（${r.wrongWords.length}）</h4><div class="result-wrong-list">${r.wrongWords.map((w) => `<span class="rw-chip"><i>${esc(fullIt(w))}</i><span>${esc(w.zh)}</span></span>`).join('')}</div></div>`
+  const wrongChunks = [];
+  if (r.wrongWords.length) {
+    wrongChunks.push(`<div class="result-wrong"><h4><svg class="ic"><use href="#i-target"/></svg>这局要复习的词（${r.wrongWords.length}）</h4><div class="result-wrong-list">${r.wrongWords.map((w) => `<span class="rw-chip"><i>${esc(fullIt(w))}</i><span>${esc(w.zh)}</span></span>`).join('')}</div></div>`);
+  }
+  if (r.wrongConj && r.wrongConj.length) {
+    wrongChunks.push(`<div class="result-wrong conj"><h4><svg class="ic"><use href="#i-bolt"/></svg>这局要复习的变位（${r.wrongConj.length}）</h4><div class="result-wrong-list">${r.wrongConj.map((c) => `<span class="rw-chip"><i>${esc(c.verb)} → ${esc(c.form)}</i><span>${esc((PRONOUNS[c.person] || {}).it || '')} · ${esc(c.zh)}</span></span>`).join('')}</div></div>`);
+  }
+  const wrongHtml = wrongChunks.length
+    ? wrongChunks.join('')
     : (r.answered > 0 ? `<div class="result-wrong" style="background:rgba(63,125,90,.08);border-color:rgba(63,125,90,.2)"><h4 style="color:var(--mp-olive)"><svg class="ic"><use href="#i-check"/></svg>零失误！这局没有产生错词</h4></div>` : '');
 
   const hasNext = r.stars >= 1 && r.nextLevel;
@@ -3823,7 +5242,7 @@ function openResultModal(r) {
   const unlockNote = r.nextUnlocked && r.nextLevel ? `已解锁：第 ${r.nextLevel.id} 关 · ${esc(r.nextLevel.title)}　` : '';
   const note = r.stars >= 1
     ? `${unlockNote}成绩已保存在本机，不会上传`
-    : `错词已自动收进急救站 · 本局经验 +${r.xpGain} XP`;
+    : `${r.level.type === 'conj' ? '变位错了就再来一局，多念几遍人称词尾' : '错词已自动收进急救站'} · 本局经验 +${r.xpGain} XP`;
 
   const html = `<div class="dialog-wrap"><div class="dialog result-dialog" role="dialog" aria-modal="true" aria-label="关卡结算">
     <button class="dialog-close" type="button" data-action="modal-close" aria-label="关闭并返回大厅"><svg class="ic"><use href="#i-close"/></svg></button>
@@ -3900,6 +5319,13 @@ const LOGIN_ART = `<svg class="login-art" viewBox="0 0 224 224" fill="none" aria
 function normalizeSearch(str) {
   return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
+function shadeHex(hex, f = 0.68) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(clamp(v * f, 0, 255)));
+  return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
 function todayWord() { return WORDS[ui.todayWordIndex % WORDS.length]; }
 
 /* ============================================================
@@ -3909,6 +5335,7 @@ function renderLevelCard(lv) {
   const best = progress.levelBests[lv.id];
   const unlocked = isLevelUnlocked(lv.id);
   const stars = best?.stars || 0;
+  const bg = lv.bg || (CATEGORIES[lv.cat] && CATEGORIES[lv.cat].bg) || '#B84637';
   let topRight = '';
   if (!unlocked) topRight = `<span class="lv-state">${icon('lock')}未解锁</span>`;
   else if (stars > 0) topRight = `<span class="lv-state stars">${icon('star')}${stars}</span>`;
@@ -3919,8 +5346,9 @@ function renderLevelCard(lv) {
   } else {
     bottom = `<span class="lv-stars">${[1, 2, 3].map((n) => `<svg class="ic${n <= stars ? ' on' : ''}"><use href="#i-star"/></svg>`).join('')}</span><span class="lv-score">${best ? formatNum(best.score) + ' 分' : '最高分 —'}</span>`;
   }
-  return `<button class="level-card lv-${lv.id}${unlocked ? '' : ' locked'}" type="button" data-action="open-level" data-level="${lv.id}" aria-label="第 ${lv.id} 关 ${esc(lv.title)}${unlocked ? '' : '，未解锁'}">
-    <span class="lv-top"><span class="lv-no">LIVELLO 0${lv.id}</span>${topRight}</span>
+  const tag = lv.gift ? ' · 赠' : '';
+  return `<button class="level-card lv-${lv.id}${lv.gift ? ' gift' : ''}${unlocked ? '' : ' locked'}" style="background:${bg}" type="button" data-action="open-level" data-level="${lv.id}" aria-label="第 ${lv.id} 关 ${esc(lv.title)}${unlocked ? '' : '，未解锁'}">
+    <span class="lv-top"><span class="lv-no">LIVELLO ${pad2(lv.id)}${tag}</span>${topRight}</span>
     <span class="lv-numeral" aria-hidden="true">${lv.numeral}</span>
     <span class="lv-title">${esc(lv.title)}</span>
     <span class="lv-it">${esc(lv.it)}</span>
@@ -3943,6 +5371,9 @@ function renderHome() {
   const goalDone = todayXp >= goal;
   const tw = todayWord();
   const wrongCount = progress.wrong.length;
+  const heardCount = (progress.phrasesHeard || []).length;
+  const conjCleared = CONJ_LEVELS.filter((l) => (progress.levelBests[l.id]?.stars || 0) >= 1).length;
+  const TOTAL_PH = (typeof PHRASES !== 'undefined' ? PHRASES.length : 60);
 
   root.innerHTML = `
     <div class="hero">
@@ -3978,8 +5409,21 @@ function renderHome() {
       </div>
     </div>
 
+    <div class="gift-grid">
+      <button class="gift-card phrases" type="button" data-action="goto-phrases" aria-label="开口短语 60 句，已跟读 ${heardCount} 句">
+        <span class="gift-ic">${icon('mic')}</span>
+        <span class="gift-main"><b>开口短语</b><span>60 句 · 6 大场景</span></span>
+        <span class="gift-meta"><em>跟读</em>${heardCount}/${TOTAL_PH}</span>
+      </button>
+      <button class="gift-card conj" type="button" data-action="open-level" data-level="21" aria-label="动词变位关 3 关特训，已通关 ${conjCleared} 关">
+        <span class="gift-ic">${icon('bolt')}</span>
+        <span class="gift-main"><b>动词变位关</b><span>3 关特训 · 赠</span></span>
+        <span class="gift-meta"><em>通关</em>${conjCleared}/${CONJ_LEVELS.length}</span>
+      </button>
+    </div>
+
     <div class="section-head">
-      <h2>闯关地图<small>5 关 · 由易到难</small></h2>
+      <h2>闯关地图<small>20 主题关 + 3 变位特训关</small></h2>
       <button class="sec-link" type="button" data-action="goto-stats">全部战绩${icon('chevron-right')}</button>
     </div>
     <div class="level-scroller" id="levelScroller" aria-label="关卡列表">${LEVELS.map(renderLevelCard).join('')}</div>
@@ -4028,26 +5472,40 @@ function openLevelSheet(levelId) {
   if (!isLevelUnlocked(lv.id)) {
     const card = document.querySelector(`.level-card[data-level="${lv.id}"]`);
     if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
-    showToast('先完成第 ' + (lv.id - 1) + ' 关，或切换「挑战者」角色解锁');
-    addLog('第 ' + lv.id + ' 关尚未解锁（可切换挑战者角色体验）', 'game');
+    const prev = prevLevelOf(lv);
+    showToast(prev ? `先完成第 ${prev.id} 关「${prev.title}」，或切换「挑战者」角色解锁` : '本关尚未解锁');
+    addLog('第 ' + lv.id + ' 关尚未解锁（需先通关第 ' + (prev ? prev.id : lv.id - 1) + ' 关，或切换挑战者角色）', 'game');
     return;
   }
+  const isConj = lv.type === 'conj';
   const cat = CATEGORIES[lv.cat];
-  const words = getWordsByCat(lv.cat);
+  const bg = lv.bg || cat.bg;
+  const words = isConj ? [] : getWordsByCat(lv.cat);
+  const verbs = isConj ? (lv.verbs || []).map((id) => VERB_MAP[id]).filter(Boolean) : [];
   const best = progress.levelBests[lv.id];
   const stars = best?.stars || 0;
+  const metaPill = isConj
+    ? `<span class="meta-pill">${icon('bolt')}变位动词 ${verbs.length} 个</span>`
+    : `<span class="meta-pill">${icon('book')}词库 ${words.length} 词</span>`;
+  const previewTitle = isConj ? `本关动词 · ${verbs.length} 个` : `本关词表 · ${words.length} 词`;
+  const previewSmall = isConj
+    ? `${lv.conjTense === 'pass' ? '近过去时' : '现在时'} · 随机抽人称`
+    : `${lv.qCount} 题随机抽取`;
+  const previewItems = isConj
+    ? verbs.map((v) => `<span class="p-word"><i>${esc(v.id)}</i><span>${esc(v.zh)} · ${esc(conjForm(v, lv.conjTense, 0))}</span></span>`).join('')
+    : words.map((w) => `<span class="p-word"><i>${esc(w.it)}</i><span>${esc(w.zh)}</span></span>`).join('');
   const html = `<div class="sheet" role="dialog" aria-modal="true" aria-label="第 ${lv.id} 关 ${esc(lv.title)} 详情">
     <button class="dialog-close on-art" type="button" data-action="modal-close" aria-label="关闭关卡详情">${icon('close')}</button>
-    <div class="sheet-hero" style="background:${cat.bg}">
+    <div class="sheet-hero" style="background:${bg}">
       <span class="sheet-numeral" aria-hidden="true">${lv.numeral}</span>
-      <div class="sheet-kicker">LIVELLO 0${lv.id} · ${lv.qCount} 题 / ${lv.time} 秒</div>
+      <div class="sheet-kicker">LIVELLO ${pad2(lv.id)}${lv.gift ? ' · 赠送特训' : ''} · ${lv.qCount} 题 / ${lv.time} 秒</div>
       <h2 class="sheet-title">${esc(lv.title)}</h2>
       <div class="sheet-it">${esc(lv.it)}</div>
     </div>
     <div class="sheet-body">
       <p class="sheet-desc">${esc(lv.desc)}</p>
       <div class="sheet-meta">
-        <span class="meta-pill">${icon('book')}词库 ${words.length} 词</span>
+        ${metaPill}
         <span class="meta-pill">${icon('target')}本局 ${lv.qCount} 题</span>
         <span class="meta-pill">${icon('clock')}限时 ${lv.time} 秒</span>
         <span class="meta-pill">${icon('heart')}3 点护盾</span>
@@ -4058,13 +5516,13 @@ function openLevelSheet(levelId) {
       </div>
       <div class="sheet-best">${icon(best ? 'trophy' : 'info')}${best ? `最佳纪录 <b>${formatNum(best.score)} 分</b> · ${best.stars} 星 · 最高正确率 ${formatPercent((best.accuracy || 0) * 100)}` : `尚未挑战。达到 <b>${formatNum(lv.stars[2])} 分</b>即可拿下三星。`}</div>
       <div class="sheet-preview">
-        <div class="preview-title"><span>本关词表 · ${words.length} 词</span><small>${lv.qCount} 题随机抽取</small></div>
-        <div class="preview-words">${words.map((w) => `<span class="p-word"><i>${esc(w.it)}</i><span>${esc(w.zh)}</span></span>`).join('')}</div>
+        <div class="preview-title"><span>${previewTitle}</span><small>${previewSmall}</small></div>
+        <div class="preview-words${isConj ? ' tall' : ''}">${previewItems}</div>
       </div>
       <div class="sheet-tip">${icon('info')}<span>${esc(lv.tips)}${simState.role === 'challenger' ? ' 挑战者模式已解锁全部关卡。' : ''}</span></div>
       <div class="sheet-actions">
-        <button class="btn btn-primary btn-block" type="button" data-action="sheet-start" data-level="${lv.id}">${icon('play')}开始射击</button>
-        <button class="btn btn-secondary btn-block" type="button" data-action="sheet-vocab" data-cat="${lv.cat}">${icon('book')}先看本关词表</button>
+        <button class="btn btn-primary btn-block" type="button" data-action="sheet-start" data-level="${lv.id}">${icon('play')}${isConj ? '开始变位特训' : '开始射击'}</button>
+        <button class="btn btn-secondary btn-block" type="button" data-action="sheet-vocab" data-cat="${isConj ? 'verbs' : lv.cat}">${icon('book')}${isConj ? '先看动词词表' : '先看本关词表'}</button>
       </div>
     </div>
   </div>`;
@@ -4084,7 +5542,7 @@ function renderVocab() {
   const notMastered = total - mastered;
   const defs = [['all', '全部', total], ['learning', '未掌握', notMastered], ['mastered', '已掌握', mastered], ['wrong', '错词本', wrong]];
   chips.innerHTML = defs.map(([k, label, count]) => `<button class="chip${ui.vocabFilter === k ? ' selected' : ''}" type="button" data-action="vocab-chip" data-filter="${k}" aria-pressed="${ui.vocabFilter === k}">${label}<span class="count">${count}</span></button>`).join('');
-  if (sub) sub.textContent = `5 大主题 · ${WORDS.length} 个精选词 · 已掌握 ${mastered}`;
+  if (sub) sub.textContent = `20 大主题 · ${WORDS.length} 个精选词 · 已掌握 ${mastered}`;
 
   const clearBtn = $('#vocabClear');
   if (clearBtn) clearBtn.classList.toggle('show', !!ui.vocabQuery);
@@ -4129,7 +5587,7 @@ function renderVocab() {
     }).join('');
     html += `<div class="cat-block${isOpen ? ' open' : ''}" data-cat="${catKey}">
       <button class="cat-head" type="button" data-action="toggle-cat" data-cat="${catKey}" aria-expanded="${isOpen}">
-        <span class="cat-badge cat-${catKey}">${num}</span>
+        <span class="cat-badge" style="background:linear-gradient(145deg, ${cat.color}, ${shadeHex(cat.color, 0.66)})">${num}</span>
         <span class="cat-info"><b>${esc(cat.title)}</b><span>${esc(cat.it)} · ${all.length} 词</span></span>
         <span class="cat-progress"><span class="cat-count">${mc}/${all.length}</span><span class="cat-bar"><i style="width:${pct}%"></i></span></span>
         <span class="cat-chev">${icon('chevron-down')}</span>
@@ -4189,6 +5647,110 @@ function gotoVocabCat(catKey) {
   switchTab('vocab');
   renderVocab();
   addLog('查看「' + CATEGORIES[catKey].title + '」词表', 'nav');
+}
+
+/* ============================================================
+ * 开口短语（赠送）
+ * ============================================================ */
+function renderPhrases() {
+  const root = $('#phrasesRoot');
+  if (!root || typeof PHRASES === 'undefined') return;
+  if (!ui.openScenes) ui.openScenes = { greeting: true };
+  const heard = progress.phrasesHeard || [];
+  const heardSet = new Set(heard);
+  const total = PHRASES.length;
+  const pct = total ? Math.round((heard.length / total) * 100) : 0;
+  let blocks = '';
+  PHRASE_SCENE_META.forEach((meta) => {
+    const list = PHRASES.filter((p) => p.scene === meta.key);
+    if (!list.length) return;
+    const hc = list.filter((p) => heardSet.has(p.id)).length;
+    const open = !!ui.openScenes[meta.key];
+    const rows = list.map((p) => {
+      const on = heardSet.has(p.id);
+      return `<div class="phrase-row${on ? ' heard' : ''}">
+        <button class="phrase-main" type="button" data-action="speak-phrase" data-phrase="${p.id}" aria-label="跟读 ${esc(p.it)}">
+          <span class="phrase-it">${esc(p.it)}</span>
+          <span class="phrase-zh">${esc(p.zh)}</span>
+        </button>
+        <button class="phrase-btn${on ? ' done' : ''}" type="button" data-action="speak-phrase" data-phrase="${p.id}" aria-label="${on ? '再听一遍' : '跟读一遍'}：${esc(p.it)}">${icon(on ? 'check' : 'volume')}</button>
+      </div>`;
+    }).join('');
+    blocks += `<div class="phrase-scene${open ? ' open' : ''}" data-scene="${meta.key}">
+      <button class="phrase-head" type="button" data-action="toggle-scene" data-scene="${meta.key}" aria-expanded="${open}">
+        <span class="ph-ic">${icon(meta.icon)}</span>
+        <span class="cat-info"><b>${esc(meta.title)}</b><span>${esc(meta.it)} · ${list.length} 句</span></span>
+        <span class="cat-progress"><span class="cat-count">${hc}/${list.length}</span><span class="cat-bar"><i style="width:${list.length ? Math.round((hc / list.length) * 100) : 0}%"></i></span></span>
+        <span class="cat-chev">${icon('chevron-down')}</span>
+      </button>
+      <div class="phrase-rows">${rows}</div>
+    </div>`;
+  });
+  root.innerHTML = `<div class="phrases-head">
+      <div class="page-eyebrow">PARLA SUBITO</div>
+      <h1 class="page-title">开口短语</h1>
+      <p class="page-sub">${total} 句高频口语 · ${PHRASE_SCENE_META.length} 大场景 · 点一句跟着念，点亮即已读</p>
+    </div>
+    <div class="ph-progress">
+      <div class="ph-progress-top"><span class="ph-pt-l">${icon('mic')}已跟读 <b>${heard.length}</b> / ${total} 句</span><span>${pct}%</span></div>
+      <div class="ph-track"><i style="width:${pct}%"></i></div>
+      <p class="ph-note">${heard.length >= 5 ? '已解锁成就「开口达人」' : `再跟读 ${5 - heard.length} 句不同短语，解锁成就「开口达人」`}</p>
+    </div>
+    <div class="phrase-list">${blocks}</div>`;
+}
+function togglePhraseScene(key, btn) {
+  const block = btn.closest('.phrase-scene');
+  if (!block) return;
+  const willOpen = !block.classList.contains('open');
+  block.classList.toggle('open', willOpen);
+  if (!ui.openScenes) ui.openScenes = {};
+  ui.openScenes[key] = willOpen;
+  btn.setAttribute('aria-expanded', String(willOpen));
+}
+function markPhraseHeard(id) {
+  const p = PHRASE_MAP[id];
+  if (!p) return false;
+  const list = progress.phrasesHeard || (progress.phrasesHeard = []);
+  if (list.includes(id)) return false;
+  list.push(id);
+  saveProgress();
+  addLog('跟读开口短语 · ' + p.it + '（' + p.zh + '）· 已读 ' + list.length + '/' + PHRASES.length, 'audio');
+  if (list.length === 5) {
+    addLog('解锁成就「开口达人」：跟读 5 句不同开口短语', 'system');
+    showToast('已跟读 5 句 · 解锁成就「开口达人」');
+  } else {
+    showToast('已跟读 ' + list.length + '/' + PHRASES.length + ' 句');
+  }
+  renderPhrases();
+  renderHome();
+  renderStats();
+  renderProfile();
+  return true;
+}
+function speakPhrase(id) {
+  const p = PHRASE_MAP[id];
+  if (!p) return;
+  const isNew = markPhraseHeard(id);
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    addLog('朗读开口短语（当前环境不支持语音）：' + p.it, 'audio');
+    showToast('当前环境不支持语音朗读，已记为跟读');
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(p.it);
+    u.lang = 'it-IT';
+    u.rate = 0.86;
+    u.pitch = 1;
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const itVoice = voices.find((v) => /^it([-_]|$)/i.test(v.lang));
+    if (itVoice) u.voice = itVoice;
+    u.onerror = () => { /* 部分设备无意大利语语音时静默降级 */ };
+    window.speechSynthesis.speak(u);
+    if (!isNew) showToast('再听一遍：' + p.it);
+  } catch (e) {
+    showToast('当前环境无法播放语音');
+  }
 }
 
 /* ============================================================
@@ -4340,7 +5902,7 @@ function renderStats() {
       ? `<span class="rec-stars">${[1, 2, 3].map((n) => `<svg class="ic${n <= stars ? ' on' : ''}"><use href="#i-star"/></svg>`).join('')}</span><span class="rec-chev">${icon('chevron-right')}</span>`
       : `<span class="rec-lock">${icon('lock')}</span>`;
     return `<button class="rec-row" type="button" data-action="open-level" data-level="${lv.id}">
-      <span class="rec-badge" style="background:${cat.bg}">${lv.numeral}</span>
+      <span class="rec-badge" style="background:${lv.bg || cat.bg}">${lv.numeral}</span>
       <span class="rec-main">
         <span class="rec-title">${esc(lv.title)}${best && best.stars >= 3 ? '<span class="pos-pill">三星</span>' : ''}</span>
         <span class="rec-sub">${best ? `最佳 ${formatNum(best.score)} 分 · 最高 ${best.combo || 0} 连击 · 正确率 ${formatPercent((best.accuracy || 0) * 100)}` : (unlocked ? '尚未挑战 · 点击查看关卡详情' : '完成上一关后解锁')}</span>
@@ -4389,7 +5951,7 @@ function renderStats() {
     <div class="section-head"><h2>最近 5 局<small>SCORE TREND</small></h2></div>
     <div class="chart-card">${chartHtml}</div>
 
-    <div class="section-head"><h2>关卡最佳战绩<small>5 关</small></h2></div>
+    <div class="section-head"><h2>关卡最佳战绩<small>${LEVELS.length} 关 · 20 主题 + 3 变位</small></h2></div>
     <div class="rec-list">${recRows}</div>
 
     <div class="section-head"><h2>成就勋章<small>${badgeOn} / ${BADGES.length} 已点亮</small></h2></div>
@@ -4492,7 +6054,8 @@ function renderLogin() {
     <div class="login-tag">意大利语词靶射击场</div>
     <p class="login-desc">60 秒一局，用准星和连击把高频意大利语单词打进长期记忆。</p>
     <div class="login-features">
-      <div class="login-feat"><span class="fic">${icon('book')}</span><div><b>5 大主题 · ${WORDS.length} 个高频词</b><small>日常 / 食物 / 城市 / 情绪 / 假日</small></div></div>
+      <div class="login-feat"><span class="fic">${icon('book')}</span><div><b>20 大主题 · ${WORDS.length} 个高频词</b><small>日常 / 食物 / 城市 / 情绪 / 假日等 20 个场景</small></div></div>
+      <div class="login-feat"><span class="fic">${icon('mic')}</span><div><b>赠：60 句开口短语 + 3 个变位关</b><small>跟读点亮已读，现在时 / 近过去时特训</small></div></div>
       <div class="login-feat"><span class="fic">${icon('target')}</span><div><b>射击 + 即时反馈</b><small>混合出题，答错的词自动收进急救站</small></div></div>
       <div class="login-feat"><span class="fic">${icon('trophy')}</span><div><b>连击倍率与三星评级</b><small>越准越快，连击最高 ×5 倍</small></div></div>
     </div>
@@ -4510,7 +6073,7 @@ const LEGAL = {
   privacy: {
     title: '隐私说明', icon: 'shield', sub: 'PAROLA! 原型如何对待你的数据',
     body: `<h4>一、我们采集什么？</h4><p>本原型是「PAROLA! 意语词靶射击场」的交互演示，<strong>不连接真实服务器，也不会采集、上传或共享任何个人身份信息</strong>。</p>
-      <h4>二、本地保存的内容</h4><p>为了在刷新后保留学习进度，原型使用浏览器 <strong>localStorage</strong> 保存：累计经验、各关最佳分数与星级、单词答题统计、错词本、最近对局记录、主题皮肤与声音开关。以上数据只存在当前设备当前浏览器中。</p>
+      <h4>二、本地保存的内容</h4><p>为了在刷新后保留学习进度，原型使用浏览器 <strong>localStorage</strong> 保存：累计经验、各关最佳分数与星级、单词答题统计、错词本、开口短语跟读记录、最近对局记录、主题皮肤与声音开关。以上数据只存在当前设备当前浏览器中。</p>
       <h4>三、关于「微信登录」</h4><p>点击「微信一键登录」仅模拟授权过程，不会获取头像、昵称、手机号、OpenID 或 UnionID。</p>
       <h4>四、系统权限</h4><p>原型不申请定位、通讯录、相册、麦克风等系统权限；单词发音仅在支持 Web Speech 的设备上调用系统自带语音合成。</p>
       <h4>五、如何清除数据</h4><p>进入「我的 → 清空学习记录」可删除全部学习数据；清除浏览器站点数据也会移除本地记录。</p>
@@ -4564,6 +6127,7 @@ function resetAllProgress() {
   ui.vocabFilter = 'all';
   ui.vocabQuery = '';
   ui.openCats = { daily: true };
+  ui.openScenes = { greeting: true };
   const inp = $('#vocabSearch'); if (inp) inp.value = '';
   closeModal(false);
   renderAllDataPages();
@@ -4574,6 +6138,7 @@ function resetAllProgress() {
 function renderAllDataPages() {
   renderHome();
   renderVocab();
+  if (typeof renderPhrases === 'function') renderPhrases();
   renderStats();
   renderProfile();
   renderLogin();
@@ -4640,6 +6205,15 @@ function handleAction(action, el, e) {
       break;
     case 'goto-vocab-wrong':
       gotoVocabWrong();
+      break;
+    case 'goto-phrases':
+      navigateTo('phrases');
+      break;
+    case 'toggle-scene':
+      togglePhraseScene(el.dataset.scene, el);
+      break;
+    case 'speak-phrase':
+      speakPhrase(el.dataset.phrase);
       break;
     case 'vocab-chip':
       setVocabFilter(el.dataset.filter);
@@ -4958,11 +6532,14 @@ function boot() {
 
   /* 调试 / 自动化测试入口 */
   window.Parola = {
-    simState, game, ui, WORDS, LEVELS, CATEGORIES, BADGES, AudioEngine,
+    simState, game, ui, WORDS, LEVELS, THEME_LEVELS, CONJ_LEVELS, CATEGORIES, BADGES,
+    PHRASES, PHRASE_MAP, PHRASE_SCENE_META, VERBS, VERB_MAP, AudioEngine,
     get progress() { return progress; },
     set progress(v) { progress = v; },
     startGame, pauseGame, resumeGame, shootTarget, finishGame, openLevelSheet, openWord, navigateTo, switchTab, goBack,
-    openModal, closeModal, applySkin, setRole, setDirection, toggleSetting, renderAllDataPages, addLog
+    openModal, closeModal, applySkin, setRole, setDirection, toggleSetting, renderAllDataPages, addLog,
+    getLevel, isLevelUnlocked, prevLevelOf, conjForm, buildConjQuestions,
+    renderPhrases, togglePhraseScene, speakPhrase, markPhraseHeard
   };
 }
 
