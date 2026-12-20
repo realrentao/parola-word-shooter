@@ -3716,6 +3716,10 @@ function showPage(pageId, anim = null, opts = {}) {
   const el = document.getElementById('page-' + pageId);
   if (!el) return;
   currentPage = pageId;
+  /* 单词卡片详情页：关闭背景乐；离开该页时自动恢复（尊重用户自己的配乐开关） */
+  if (typeof AudioEngine !== 'undefined' && typeof AudioEngine.setMusicSuppressed === 'function') {
+    AudioEngine.setMusicSuppressed(pageId === 'word');
+  }
   /* GitHub 优化版：进入短语页才按需加载短语语音包 */
   if (pageId === 'phrases' && typeof window.warmAudioPack === 'function') window.warmAudioPack('phrases');
   $$('.page').forEach((p) => p.classList.remove('active', 'slide-in', 'slide-back'));
@@ -3859,7 +3863,7 @@ function updateAudioUI() {
   if (typeof AudioEngine !== 'undefined') {
     const st = AudioEngine.getState();
     if (!simState.music) { cls = 'muted'; text = '配乐已静音'; }
-    else if (st.paused) { cls = 'ready'; text = '配乐已暂停'; }
+    else if (st.paused || st.suppressed) { cls = 'ready'; text = '配乐已暂停'; }
     else if (st.started && st.running) { cls = 'playing'; text = '配乐播放中'; }
     else if (st.started) { cls = 'ready'; text = '配乐待恢复'; }
     else { cls = 'ready'; text = '首次点击后播放'; }
@@ -4023,6 +4027,7 @@ declarePlaybackAudioSession();
 const AudioEngine = (() => {
   let ctx = null, master = null, comp = null, musicBus = null, sfxBus = null, noiseBuf = null;
   let timer = null, nextTime = 0, step = 0, mode = 'lobby', paused = false, started = false, intensity = false;
+  let suppressed = false; /* 页面级临时静音背景乐（如单词卡片页），不动用户设置 */
   let duckUntil = 0, duckTimer = null;
   let lastSfx = '';
   let silentEl = null;
@@ -4076,6 +4081,7 @@ const AudioEngine = (() => {
       hasCtx: !!ctx,
       ctxState: ctx ? ctx.state : 'none',
       lastSfx,
+      suppressed,
       ducking: !!duckUntil && performance.now() < duckUntil,
       session,
       silent: !!silentEl,
@@ -4111,7 +4117,7 @@ const AudioEngine = (() => {
         /* iOS 切后台 / 来电后可能变成 interrupted，回到 running 时恢复调度与增益 */
         if (ctx && ctx.state === 'running') {
           applyBusGains(true);
-          if (enabled.music) startScheduler();
+          if (enabled.music && !suppressed) startScheduler();
         }
         notify();
       };
@@ -4125,7 +4131,7 @@ const AudioEngine = (() => {
     return buf;
   }
   function targetMusicGain() {
-    if (!enabled.music || paused) return 0.0001;
+    if (!enabled.music || paused || suppressed) return 0.0001;
     if (mode === 'game') return 0.68;
     if (mode === 'result') return 0.32;
     return 0.48;
@@ -4240,7 +4246,7 @@ const AudioEngine = (() => {
   }
   function schedule() {
     if (!ctx) return;
-    if (ctx.state !== 'running' || !enabled.music || paused) {
+    if (ctx.state !== 'running' || !enabled.music || paused || suppressed) {
       nextTime = ctx.currentTime + 0.08;
       return;
     }
@@ -4437,6 +4443,18 @@ const AudioEngine = (() => {
     notify();
   }
   function setIntensity(v) { intensity = !!v; }
+  /* 页面级背景乐开关（单词卡片详情页等）：只压背景乐，不影响音效与用户的配乐设置 */
+  function setMusicSuppressed(v) {
+    v = !!v;
+    if (suppressed === v) return;
+    suppressed = v;
+    applyBusGains();
+    if (!suppressed && enabled.music && started && !paused) {
+      resumeCtx();
+      startScheduler();
+    }
+    notify();
+  }
 
   function sfxReady() {
     if (!ctx || !enabled.sfx || ctx.state !== 'running') {
@@ -4523,7 +4541,7 @@ const AudioEngine = (() => {
   }
 
   return {
-    init, ensure, setEnabled, setMode, setPaused, setIntensity, getState, duck,
+    init, ensure, setEnabled, setMode, setPaused, setIntensity, setMusicSuppressed, getState, duck,
     playClick, sfxShoot, sfxCorrect, sfxWrong, sfxTick, sfxWin, sfxLose,
     _ctx: () => ctx
   };
